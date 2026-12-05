@@ -69,7 +69,12 @@
             <h4>Notifications</h4>
             <p>🌳 Welcome to Rajan's family tree</p>
           </div>
-          <button class="me" id="meBtn"><img id="meImg" src="assets/img/adarsh.jpg" alt="Me" /><span>⌄</span></button>
+          <button class="me" id="meBtn" aria-haspopup="true" aria-expanded="false"><img id="meImg" src="" alt="Me" /><span>⌄</span></button>
+          <div class="notif me-menu" id="meMenu">
+            <p class="me-who">Signed in as <b id="meWho">—</b></p>
+            <button id="meProfile">👤 My profile</button>
+            <button class="me-logout" id="meLogout">⇥ Log Out</button>
+          </div>
         </div>
       </header>
 

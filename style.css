@@ -120,7 +120,17 @@ img { display: block; }
 .notif.show { display: block; }
 .notif h4 { margin: 0 0 6px; }
 .notif p { margin: 8px 0; color: #ddd6ff; }
-.me { display: flex; align-items: center; gap: 6px; background: none; border: 0; }
+.me { display: flex; align-items: center; gap: 6px; background: none; border: 0; cursor: pointer; }
+.notif.me-menu { right: 0; width: 230px; padding: 10px; }
+.me-menu button[hidden] { display: none; }
+.me-menu .me-who { margin: 4px 8px 10px; font-size: 13px; color: var(--muted, #b9b0e0); }
+.me-menu .me-who b { color: #fff; }
+.me-menu button {
+  display: block; width: 100%; text-align: left; padding: 10px 12px; margin-top: 2px;
+  border: 0; border-radius: 10px; background: none; font-size: 14.5px; cursor: pointer;
+}
+.me-menu button:hover { background: rgba(138, 107, 255, .22); }
+.me-menu .me-logout { color: #ff8fa8; }
 .me img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--purple2); }
 
 /* ============ HERO ============ */

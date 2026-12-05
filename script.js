@@ -855,12 +855,24 @@ async function init() {
     const txt = $("#" + b.dataset.copy).textContent;
     (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => toast("Copied: " + txt), () => toast(txt));
   }));
-  $("#bellBtn").onclick = (e) => { e.stopPropagation(); $("#notif").classList.toggle("show"); $("#bellBtn").classList.add("read"); };
+  $("#bellBtn").onclick = (e) => { e.stopPropagation(); $("#meMenu").classList.remove("show"); $("#notif").classList.toggle("show"); $("#bellBtn").classList.add("read"); };
   document.addEventListener("click", (e) => { if (!e.target.closest("#notif")) $("#notif").classList.remove("show"); });
-  $("#meBtn").onclick = () => {
-    if (session?.id && byId(session.id)) { go("home"); select(session.id, true); }
-    else if (session) toast(`Signed in as ${session.name}${session.relation ? " (" + session.relation + ")" : ""}`);
+  // profile picture menu: who is signed in, my profile, log out
+  const meMenu = $("#meMenu");
+  const closeMeMenu = () => { meMenu.classList.remove("show"); $("#meBtn").setAttribute("aria-expanded", "false"); };
+  $("#meBtn").onclick = (e) => {
+    e.stopPropagation();
+    $("#notif").classList.remove("show");
+    const inTree = !!(session?.id && byId(session.id));
+    $("#meWho").textContent = session ? session.name + (session.type === "admin" ? " (admin)" : session.relation ? " (" + session.relation + ")" : "") : "—";
+    $("#meProfile").hidden = !inTree;
+    const open = meMenu.classList.toggle("show");
+    $("#meBtn").setAttribute("aria-expanded", String(open));
   };
+  $("#meProfile").onclick = () => { closeMeMenu(); go("home"); select(session.id, true); };
+  $("#meLogout").onclick = () => { closeMeMenu(); $("#logoutBtn").click(); };
+  document.addEventListener("click", (e) => { if (!e.target.closest("#meMenu")) closeMeMenu(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMeMenu(); });
   $("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
 
   let lastW = 0;
