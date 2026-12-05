@@ -7,7 +7,7 @@
   <meta name="description" content="Odakkath Family — our family tree. One family, generations of love." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="assets/img/odakkath-icon.png" />
   <link rel="apple-touch-icon" href="assets/img/odakkath-icon.png" />
@@ -16,24 +16,24 @@
 </head>
 <body>
   <div class="app">
-    <!-- ============ SIDEBAR ============ -->
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <img class="brand-logo" src="assets/img/odakkath-logo.jpg" alt="Odakkath Family" />
-        <h1>Odakkath Family</h1>
-        <p>Forever Together <span class="heart">♡</span></p>
-      </div>
-
+    <!-- ============ TOP BAR ============ -->
+    <header class="appbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <a class="brand" href="#home" data-goto="home">
+        <img class="brand-logo" src="assets/img/odakkath-logo.jpg" alt="" />
+        <span class="brand-text"><b>Odakkath Family</b><small>Together Forever <i>•</i> Generations United</small></span>
+      </a>
+      <aside class="sidebar" id="sidebar">
       <nav class="nav" id="nav">
-        <a href="#home" data-view="home" class="active"><span class="ico">⌂</span>Home</a>
-        <a href="#tree" data-view="tree"><span class="ico">⚇</span>Family Tree</a>
-        <a href="#memories" data-view="memories"><span class="ico">▣</span>Memories</a>
-        <a href="#gallery" data-view="gallery"><span class="ico">▦</span>Gallery</a>
-        <a href="#timeline" data-view="timeline"><span class="ico">◷</span>Timeline</a>
-        <a href="#messages" data-view="messages"><span class="ico">✉</span>Messages <b class="badge hide" id="msgBadge">0</b></a>
-        <a href="#calendar" data-view="calendar"><span class="ico">▤</span>Calendar</a>
-        <a href="#settings" data-view="settings"><span class="ico">⚙</span>Settings</a>
-        <a href="#about" data-view="about"><span class="ico">ⓘ</span>About Us</a>
+        <a href="#home" data-view="home" class="active" title="Home"><span class="ico">⌂</span><span class="lbl">Home</span></a>
+        <a href="#tree" data-view="tree" title="Family Tree"><span class="ico">⚇</span><span class="lbl">Family Tree</span></a>
+        <a href="#memories" data-view="memories" title="Memories"><span class="ico">▣</span><span class="lbl">Memories</span></a>
+        <a href="#gallery" data-view="gallery" title="Gallery"><span class="ico">▦</span><span class="lbl">Gallery</span></a>
+        <a href="#timeline" data-view="timeline" title="Timeline"><span class="ico">◷</span><span class="lbl">Timeline</span></a>
+        <a href="#messages" data-view="messages" class="nav-mini" title="Messages"><span class="ico">✉</span><span class="lbl">Messages</span> <b class="badge hide" id="msgBadge">0</b></a>
+        <a href="#calendar" data-view="calendar" class="nav-mini" title="Calendar"><span class="ico">▤</span><span class="lbl">Calendar</span></a>
+        <a href="#settings" data-view="settings" class="nav-mini" title="Settings"><span class="ico">⚙</span><span class="lbl">Settings</span></a>
+        <a href="#about" data-view="about" class="nav-mini" title="About Us"><span class="ico">ⓘ</span><span class="lbl">About Us</span></a>
       </nav>
 
       <div class="admin-card">
@@ -43,13 +43,9 @@
         <button class="btn primary admin-only add-btn" data-add-member>＋ Add Member</button>
       </div>
       <button class="logout" id="logoutBtn"><span>⇥</span> Log Out</button>
-    </aside>
+      </aside>
 
-    <!-- ============ MAIN ============ -->
-    <main class="main">
-      <header class="topbar">
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-        <label class="search">
+      <label class="search">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <input id="search" type="search" placeholder="Search family members..." autocomplete="off" />
           <ul class="search-results" id="searchResults"></ul>
@@ -67,15 +63,22 @@
             <button class="me-logout" id="meLogout">⇥ Log Out</button>
           </div>
         </div>
-      </header>
-
+    </header>
+    <!-- ============ MAIN ============ -->
+    <main class="main">
       <!-- ---------- HOME / TREE VIEW ---------- -->
       <section class="view active" id="view-home">
         <div class="hero">
           <div class="stage-wrap">
             <div class="hero-title">
               <h2>Our Family Tree</h2>
-              <p>One family. Generations of love. <span class="heart">💜</span></p>
+              <p>Together Forever <i>•</i> Generations United</p>
+            </div>
+            <div class="stats" id="stats">
+              <div><span class="st-ico">👨‍👩‍👧‍👦</span><b id="stMembers">0</b><small>Family Members</small></div>
+              <div><span class="st-ico">🌳</span><b id="stGens">0</b><small>Generations</small></div>
+              <div><span class="st-ico">💛</span><b>100%</b><small>Family Love</small></div>
+              <button class="btn primary admin-only" data-add-member>＋ Add Member</button>
             </div>
             <div class="stage-scroll">
               <div class="stage" id="stage">
@@ -84,6 +87,8 @@
                 </div>
                 <svg class="links" id="links"></svg>
                 <div class="cards" id="cards"></div>
+                <div class="tree-label ancestors" id="ancestorsLabel"><span>Our Ancestors</span></div>
+                <div class="tree-label strength"><span>Our Family<br />Our Strength</span></div>
               </div>
             </div>
             <div class="zoom" id="zoomCtl" aria-label="Zoom">
@@ -120,10 +125,17 @@
             <h4 id="pAboutTitle">About Rajan</h4>
             <p class="p-about" id="pAbout"></p>
             <div class="p-actions">
-              <button class="btn primary" id="viewMemBtn">▣ View Memories</button>
+              <button class="btn primary" id="viewMemBtn">View Memories →</button>
               <button class="btn ghost admin-only" id="editBtn">✎ Edit Profile</button>
             </div>
           </aside>
+        </div>
+
+        <div class="legacy">
+          <p class="quote">Family is not just about blood,<br />but about the bonds that last forever.<span>♥</span></p>
+          <a class="feature" href="#tree" data-goto="tree"><span class="f-ico">🌳</span><span><b>Explore Your Roots</b><small>Discover generations of love</small></span><i>›</i></a>
+          <a class="feature" href="#memories" data-goto="memories"><span class="f-ico">🖼️</span><span><b>Cherish Memories</b><small>Relive precious moments</small></span><i>›</i></a>
+          <a class="feature" href="#timeline" data-goto="timeline"><span class="f-ico">⭐</span><span><b>Keep the Legacy Alive</b><small>For future generations</small></span><i>›</i></a>
         </div>
 
         <div class="panels">
@@ -206,7 +218,7 @@
         <div class="card-box about">
           <p>Odakkath Family keeps the story of Rajan's family in one place — from his parents, Kunjikannan and Lakshmi Kutty, to Rajan and his sisters Savithri, Sathi, Sumathi, Shyla, Sheela and Sheeja, and every branch that grows from them. Click anyone on the tree to see their profile, browse memories together, and remember the ones we've lost.</p>
           <img class="about-poster" src="assets/img/odakkath-poster.jpg" alt="Odakkath Kudumba Sangamam poster" />
-          <p class="muted">Made with love in Kerala. 💜</p>
+          <p class="muted">Made with love in Kerala. 💛</p>
         </div>
       </section>
     </main>
@@ -245,7 +257,7 @@
   <!-- Sign in -->
   <div class="login" id="login">
     <div class="login-card">
-      <div class="login-brand"><img src="assets/img/odakkath-logo.jpg" alt="" /><h2>Odakkath Family</h2><p>Forever Together 💜</p></div>
+      <div class="login-brand"><img src="assets/img/odakkath-logo.jpg" alt="" /><h2>Odakkath Family</h2><p>Forever Together 💛</p></div>
       <form id="memberLogin">
         <label>Your name *<input name="mname" list="memberNames" required placeholder="Start typing your name" autocomplete="name" /></label>
         <datalist id="memberNames"></datalist>

@@ -72,7 +72,7 @@ const pinHash = () => store.get("of-pin", null) || CONFIG.adminPinHash;
 function initialsAvatar(name) {
   const ini = String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
   const hue = [...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},55%,55%)"/><stop offset="1" stop-color="hsl(${(hue + 40) % 360},55%,35%)"/></linearGradient></defs><rect width="120" height="90" fill="url(#g)"/><text x="60" y="58" text-anchor="middle" font-family="Poppins,Arial" font-size="34" font-weight="700" fill="#fff">${esc(ini)}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${20 + (hue % 28)},45%,34%)"/><stop offset="1" stop-color="hsl(${14 + (hue % 20)},55%,14%)"/></linearGradient></defs><rect width="120" height="90" fill="url(#g)"/><text x="60" y="58" text-anchor="middle" font-family="Poppins,Arial" font-size="34" font-weight="700" fill="#ffd98a">${esc(ini)}</text></svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 const src = (key) => (!key ? null : key.startsWith("data:") || key.includes("/") ? key : `assets/img/${key}.jpg`);
@@ -138,7 +138,7 @@ function layout() {
   }
   // make the stage big enough that cards never overlap
   const stage = $("#stage");
-  const cardPx = Math.min(112, Math.max(84, window.innerWidth * 0.084));
+  const cardPx = Math.min(92, Math.max(74, window.innerWidth * 0.064));
   const step = cardPx + 18;
   const maxUnits = Math.max(1, ...rows.map((r) => r.units));
   stageMin = { w: Math.max(820, Math.ceil((maxUnits * step + cardPx) / 0.9)), h: Math.max(560, 190 + 150 * (G - 1)) };
@@ -155,7 +155,7 @@ function layout() {
     let x = 50 - (units * S) / 2;
     seq.forEach((p, i) => { if (i) x += gaps[i - 1] * S; p.x = x; });
   });
-  const cardH = cardPx * 0.74 + 42;
+  const cardH = cardPx * 0.72 + 46;
   const topPx = Math.max(H * 0.2, cardH / 2 + 34), bottomPx = H - cardH / 2 - 34;
   // generations sit a comfortable distance apart (not stretched over the whole stage)
   const rowGap = G > 1 ? Math.min((bottomPx - topPx) / (G - 1), cardH + 110) : 0;
@@ -180,32 +180,32 @@ function buildScene() {
   parts.push(`
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#140f3a"/><stop offset=".45" stop-color="#2a1d62"/>
-      <stop offset=".72" stop-color="#5a3f8c"/><stop offset="1" stop-color="#2a1f4a"/>
+      <stop offset="0" stop-color="#04060d"/><stop offset=".45" stop-color="#0a1020"/>
+      <stop offset=".72" stop-color="#18203a"/><stop offset="1" stop-color="#0b0e16"/>
     </linearGradient>
-    <radialGradient id="leafA" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9fd46a"/><stop offset=".55" stop-color="#4f9a3a"/><stop offset="1" stop-color="#245a26"/></radialGradient>
-    <radialGradient id="leafB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7cc256"/><stop offset=".6" stop-color="#3a7f30"/><stop offset="1" stop-color="#1a4520"/></radialGradient>
-    <radialGradient id="leafD" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#3f7f2e"/><stop offset="1" stop-color="#173a1a"/></radialGradient>
-    <radialGradient id="leafC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b8e07a"/><stop offset=".5" stop-color="#5ea842"/><stop offset="1" stop-color="#2d6a2a"/></radialGradient>
+    <radialGradient id="leafA" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#78b04c"/><stop offset=".55" stop-color="#2f6a2b"/><stop offset="1" stop-color="#10300f"/></radialGradient>
+    <radialGradient id="leafB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5e9a3e"/><stop offset=".6" stop-color="#245a22"/><stop offset="1" stop-color="#0c260e"/></radialGradient>
+    <radialGradient id="leafD" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#22502a"/><stop offset="1" stop-color="#08190a"/></radialGradient>
+    <radialGradient id="leafC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a6cf62"/><stop offset=".5" stop-color="#3f8034"/><stop offset="1" stop-color="#173f18"/></radialGradient>
     <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b2516"/><stop offset=".45" stop-color="#7a5232"/><stop offset=".7" stop-color="#5a3a22"/><stop offset="1" stop-color="#2e1c10"/></linearGradient>
     <radialGradient id="lamp"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb84d" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
-    <radialGradient id="halo"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".22"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7fa0"/><stop offset="1" stop-color="#3d3552"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#ffc35e" stop-opacity=".3"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5c40"/><stop offset="1" stop-color="#241e14"/></linearGradient>
   </defs>
   <rect width="1100" height="620" fill="url(#sky)"/>`);
   for (let i = 0; i < 110; i++) {
     const x = rnd() * 1100, y = rnd() * 300, r = rnd() * 1.3 + 0.3;
     parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(0.3 + rnd() * 0.7).toFixed(2)}"><animate attributeName="opacity" values="1;.25;1" dur="${(2 + rnd() * 4).toFixed(1)}s" repeatCount="indefinite" begin="${(rnd() * 3).toFixed(1)}s"/></circle>`);
   }
-  parts.push(`<g fill="#b9a2ff" opacity=".10"><ellipse cx="180" cy="250" rx="200" ry="26"/><ellipse cx="930" cy="230" rx="220" ry="30"/><ellipse cx="560" cy="330" rx="300" ry="22"/></g>`);
-  parts.push(`<path d="M0 420 L90 360 L170 395 L260 330 L360 400 L440 370 L520 410 L620 360 L720 400 L820 340 L920 390 L1010 350 L1100 380 L1100 620 L0 620Z" fill="#3a2d63" opacity=".85"/>`);
-  parts.push(`<path d="M0 455 L120 410 L230 445 L330 405 L450 450 L560 425 L680 455 L800 415 L920 450 L1030 420 L1100 440 L1100 620 L0 620Z" fill="#2a2148"/>`);
-  parts.push(`<rect y="480" width="1100" height="140" fill="#18233a"/>`);
-  parts.push(`<path d="M0 500 Q140 470 280 505 T560 495 T840 505 T1100 495 L1100 620 L0 620Z" fill="#1c3326"/>`);
+  parts.push(`<g fill="#8fa3cf" opacity=".07"><ellipse cx="180" cy="250" rx="200" ry="26"/><ellipse cx="930" cy="230" rx="220" ry="30"/><ellipse cx="560" cy="330" rx="300" ry="22"/></g>`);
+  parts.push(`<path d="M0 420 L90 360 L170 395 L260 330 L360 400 L440 370 L520 410 L620 360 L720 400 L820 340 L920 390 L1010 350 L1100 380 L1100 620 L0 620Z" fill="#161c2e" opacity=".9"/>`);
+  parts.push(`<path d="M0 455 L120 410 L230 445 L330 405 L450 450 L560 425 L680 455 L800 415 L920 450 L1030 420 L1100 440 L1100 620 L0 620Z" fill="#0f1322"/>`);
+  parts.push(`<rect y="480" width="1100" height="140" fill="#0a0f19"/>`);
+  parts.push(`<path d="M0 500 Q140 470 280 505 T560 495 T840 505 T1100 495 L1100 620 L0 620Z" fill="#0d1a11"/>`);
   const house = (x, y, s, lit) => `
     <g transform="translate(${x} ${y}) scale(${s})">
-      <path d="M-70 0 L0 -55 L70 0Z" fill="#2b2540"/><rect x="-58" y="0" width="116" height="70" fill="#3a3256"/>
-      <path d="M-80 4 L0 -62 L80 4" fill="none" stroke="#1d1830" stroke-width="10"/>
+      <path d="M-70 0 L0 -55 L70 0Z" fill="#17161d"/><rect x="-58" y="0" width="116" height="70" fill="#1f1d26"/>
+      <path d="M-80 4 L0 -62 L80 4" fill="none" stroke="#0e0d12" stroke-width="10"/>
       ${lit.map(([wx, wy]) => `<rect x="${wx}" y="${wy}" width="18" height="22" fill="#ffc768"/><rect x="${wx - 6}" y="${wy - 6}" width="30" height="34" fill="url(#lamp)" opacity=".6"/>`).join("")}
     </g>`;
   parts.push(house(110, 470, 0.75, [[-40, 18], [20, 18]]));
@@ -219,7 +219,10 @@ function buildScene() {
   parts.push(`
     <path d="M500 600 C510 520 520 440 515 360 C505 320 470 290 420 270 L430 258 C480 272 515 290 530 320 C535 280 530 240 520 200 L540 196 C552 240 556 285 552 320 C570 285 610 262 665 250 L672 262 C620 280 585 310 575 350 C572 440 590 520 605 600Z" fill="url(#bark)"/>
     <path d="M500 600 C470 600 430 606 400 612 L700 612 C670 606 630 600 605 600Z" fill="#3b2516"/>
-    <path d="M530 400 C528 450 535 520 540 590 M560 380 C566 450 570 520 575 595" stroke="#2c1a0e" stroke-width="3" fill="none" opacity=".6"/>`);
+    <path d="M530 400 C528 450 535 520 540 590 M560 380 C566 450 570 520 575 595" stroke="#2c1a0e" stroke-width="3" fill="none" opacity=".6"/>
+    <ellipse cx="555" cy="470" rx="70" ry="60" fill="url(#lamp)" opacity=".55"><animate attributeName="opacity" values=".55;.3;.55" dur="4s" repeatCount="indefinite"/></ellipse>
+    <path d="M555 492 C520 468 522 440 540 440 C549 440 553 447 555 452 C557 447 561 440 570 440 C588 440 590 468 555 492Z" fill="none" stroke="#ffd27a" stroke-width="3.2" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #ffb53d)"/>
+    <ellipse cx="555" cy="598" rx="120" ry="22" fill="url(#lamp)" opacity=".45"/>`);
   const leaves = [];
   for (let i = 0; i < 1400; i++) {
     const a = rnd() * Math.PI * 2, d = Math.pow(rnd(), 0.6);
@@ -230,15 +233,16 @@ function buildScene() {
     leaves.push({ x, y, r: base ? 20 + rnd() * 22 : 5 + rnd() * 10, g: base ? "leafD" : ["leafA", "leafB", "leafC"][Math.floor(rnd() * 3)], o: base ? 1 : 0.95 });
   }
   parts.push(`<g>${leaves.map((l) => `<circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="${l.r.toFixed(1)}" fill="url(#${l.g})" opacity="${l.o}"/>`).join("")}</g>`);
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 110; i++) {
     const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd());
-    parts.push(`<circle cx="${(550 + Math.cos(a) * d * 360).toFixed(1)}" cy="${(250 + Math.sin(a) * d * 190).toFixed(1)}" r="${(1 + rnd() * 2).toFixed(1)}" fill="#e9ffb0" opacity=".55"/>`);
+    const fx = (550 + Math.cos(a) * d * 370).toFixed(1), fy = (250 + Math.sin(a) * d * 195).toFixed(1);
+    parts.push(`<circle cx="${fx}" cy="${fy}" r="${(4 + rnd() * 4).toFixed(1)}" fill="url(#lamp)" opacity=".55"/><circle cx="${fx}" cy="${fy}" r="${(0.9 + rnd() * 1.3).toFixed(1)}" fill="#ffe08a"><animate attributeName="opacity" values="1;.35;1" dur="${(1.8 + rnd() * 3).toFixed(1)}s" begin="${(rnd() * 3).toFixed(1)}s" repeatCount="indefinite"/></circle>`);
   }
   parts.push(`
-    <ellipse cx="550" cy="606" rx="440" ry="30" fill="#2a2440"/>
+    <ellipse cx="550" cy="606" rx="440" ry="30" fill="#14110c"/>
     <ellipse cx="550" cy="596" rx="430" ry="28" fill="url(#stone)"/>
-    <ellipse cx="550" cy="590" rx="400" ry="20" fill="#5d5478"/>
-    <ellipse cx="550" cy="588" rx="380" ry="16" fill="#2b3d2a"/>`);
+    <ellipse cx="550" cy="590" rx="400" ry="20" fill="#3b3222"/>
+    <ellipse cx="550" cy="588" rx="380" ry="16" fill="#16261a"/>`);
   const flowerCols = ["#ff7ab6", "#ffd36b", "#c48bff", "#ff8a5c", "#ffffff"];
   for (let i = 0; i < 90; i++) {
     const side = rnd() < 0.5 ? -1 : 1;
@@ -267,7 +271,7 @@ function buildCards() {
   $("#cards").innerHTML = FAMILY.map((p) => `
     <button class="person ${p.died ? "deceased" : ""} ${p.id === selected ? "selected" : ""}" data-id="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(p.name)}">
       <img src="${photoOf(p)}" alt="" draggable="false" />
-      <div class="nm${String(p.short).length > 12 ? " long" : ""}">${esc(p.short)}</div>
+      <div class="nm${String(p.short || p.name).length > 12 ? " long" : ""}">${esc(p.short || p.name)}</div>
       <div class="yr">${years(p)}</div>
     </button>`).join("");
   $$("#cards .person").forEach((el) => el.addEventListener("click", () => select(el.dataset.id)));
@@ -296,28 +300,47 @@ function drawLinks() {
     groups.get(key).kids.push(c);
   });
 
+  // photos are circles at the top of each card
+  const img = card && card.querySelector("img");
+  const imgR = img ? img.offsetWidth / 2 : halfW;
+  const cy = (p) => pt(p).y - halfH + imgR;
+
   let d = "";
   const drawn = new Set();
   FAMILY.forEach((p) => {
     const s = spouseOf(p);
     if (!s || drawn.has(s.id) || s.gen !== p.gen) return;
     drawn.add(p.id);
-    const [L, R] = p.x < s.x ? [pt(p), pt(s)] : [pt(s), pt(p)];
-    d += `M${L.x + halfW} ${L.y} H${R.x - halfW} `;
+    const [L, R] = p.x < s.x ? [p, s] : [s, p];
+    d += `M${pt(L).x + imgR + 4} ${cy(L)} H${pt(R).x - imgR - 4} `;
   });
   groups.forEach(({ a, b, kids }) => {
     const A = pt(a);
     let mx, startY;
-    if (b && b.gen === a.gen) { mx = (A.x + pt(b).x) / 2; startY = A.y; }
+    if (b && b.gen === a.gen) { mx = (A.x + pt(b).x) / 2; startY = cy(a); }
     else { mx = A.x; startY = A.y + halfH; }
     const K = kids.map(pt);
     const kidTop = Math.min(...K.map((k) => k.y)) - halfH;
     const busY = (A.y + halfH + kidTop) / 2 + 4;
-    d += `M${mx} ${startY} V${busY} `;
-    const xs = K.map((k) => k.x).concat(mx);
-    d += `M${Math.min(...xs)} ${busY} H${Math.max(...xs)} `;
-    K.forEach((k) => { d += `M${k.x} ${busY} V${k.y - halfH} `; });
+    // each child gets its own softly curved branch
+    K.forEach((k) => {
+      const top = k.y - halfH - 3, dx = k.x - mx, sg = Math.sign(dx);
+      const r = Math.max(0, Math.min(14, Math.abs(dx) / 2, (top - busY) / 2, (busY - startY) / 2));
+      if (Math.abs(dx) < 1) { d += `M${mx} ${startY} V${top} `; return; }
+      d += `M${mx} ${startY} V${busY - r} Q${mx} ${busY} ${mx + sg * r} ${busY} H${k.x - sg * r} Q${k.x} ${busY} ${k.x} ${busY + r} V${top} `;
+    });
   });
+  // "Our Ancestors" sits just under the eldest generation
+  const lab = $("#ancestorsLabel");
+  const eldest = FAMILY.filter((p) => p.gen === 1);
+  if (lab) {
+    const show = eldest.length && FAMILY.some((p) => p.gen > 1);
+    lab.hidden = !show;
+    if (show) {
+      lab.style.left = eldest.reduce((t, p) => t + pt(p).x, 0) / eldest.length + "px";
+      lab.style.top = pt(eldest[0]).y + halfH + 16 + "px";
+    }
+  }
   svg.innerHTML = `<path d="${d}" pathLength="1" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 
@@ -361,7 +384,7 @@ function select(id, scroll) {
   $("#pAboutTitle").textContent = `About ${firstName(p)}`;
   $("#pAbout").textContent = p.about || (p.died
     ? `${p.name} (${p.born}–${p.died}). Forever in our hearts. 🕯️`
-    : `${p.role || "Member"} of the family${sp ? `, married to ${sp.name}` : ""}. 💜`);
+    : `${p.role || "Member"} of the family${sp ? `, married to ${sp.name}` : ""}. 💛`);
   $$(".copy").forEach((b) => (b.style.visibility = $("#" + b.dataset.copy).textContent === "—" ? "hidden" : "visible"));
   if (scroll && window.innerWidth < 1280) $("#profile").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -387,6 +410,8 @@ function buildPanels() {
   $("#tlShort").innerHTML = ev.map(([y, t]) => `<li><b>${y}</b>${esc(t)}</li>`).join("");
 
   $("#memCount").textContent = FAMILY.length;
+  $("#stMembers").textContent = FAMILY.length;
+  $("#stGens").textContent = FAMILY.length ? Math.max(...FAMILY.map((p) => p.gen || 1)) : 0;
   const show = FAMILY.slice().sort((a, b) => b.gen - a.gen || a.x - b.x).slice(0, 5).sort((a, b) => a.gen - b.gen || a.x - b.x);
   $("#membersRow").innerHTML = show.map((p) => `
     <button class="member" data-id="${p.id}"><img src="${photoOf(p)}" alt="" />${esc(firstName(p))}</button>`).join("") +
@@ -426,7 +451,7 @@ function renderMemories(personId) {
   const list = personId ? MEMORIES.filter((m) => m.people.includes(personId)) : MEMORIES;
   const who = byId(personId);
   $("#memFilterNote").innerHTML = personId
-    ? `Memories with <b>${esc(who?.short)}</b> · <a href="#" id="clearMem" style="color:#a487ff">show all</a>`
+    ? `Memories with <b>${esc(who?.short)}</b> · <a href="#" id="clearMem" style="color:#f2c66b">show all</a>`
     : "Moments we never want to forget.";
   $("#memGrid").innerHTML = list.length ? list.map((m) => `
     <figure data-i="${MEMORIES.indexOf(m)}"><img src="${src(m.img)}" alt="${esc(m.title)}" /><figcaption>${esc(m.title)}<span>${m.date}</span></figcaption></figure>`).join("")
@@ -543,7 +568,7 @@ function setupLogin() {
     store.set("of-session", session);
     const visitors = store.get("of-visitors", []);
     visitors.unshift({ ...session }); store.set("of-visitors", visitors.slice(0, 50));
-    finishLogin(`Welcome, ${session.name.split(" ")[0]}! 💜`);
+    finishLogin(`Welcome, ${session.name.split(" ")[0]}! 💛`);
   });
   $("#adminLogin").addEventListener("submit", (e) => {
     e.preventDefault();
