@@ -1,6 +1,6 @@
 # Family – Forever Together 🌳
 
-A family tree website for Rajan's family (centred on Rajan, with his parents Kunjikannan and Lakshmi Kutty and his sisters): an illustrated 3D tree view, a clean 2D view, and a profile card for each person.
+Odakkath Family — a family tree website for Rajan's family (centred on Rajan, with his parents Kunjikannan and Lakshmi Kutty and his sisters): an illustrated 3D tree view, a clean 2D view, and a profile card for each person.
 
 **Sign in**
 - **Admin (Adarsh):** open `/admin` on the site (e.g. `your-site.vercel.app/admin`) and enter the PIN (default **2580**, so change it in Settings). Only the admin sees Edit, ✎ and **＋ Add Member**.
