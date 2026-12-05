@@ -1,6 +1,6 @@
 # Family – Forever Together 🌳
 
-A family tree website for the Nair family: an illustrated 3D tree view, a clean 2D view, and a profile card for each person.
+A family tree website for Rajan's family (centred on Rajan, with his parents Kunjikannan and Lakshmi Kutty and his sisters): an illustrated 3D tree view, a clean 2D view, and a profile card for each person.
 
 **Sign in**
 - **Admin (Adarsh):** open `/admin` on the site (e.g. `your-site.vercel.app/admin`) and enter the PIN (default **2580**, so change it in Settings). Only the admin sees Edit, ✎ and **＋ Add Member**.
@@ -26,4 +26,4 @@ Every visitor will then see the updated tree.
 **Publish with GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch `main` / root → Save.
 The site will be at `https://adarshhhz.github.io/Family/`.
 
-**Edit the starting family in code:** change `BASE_FAMILY` and `MEMORIES` at the top of `script.js` (a `family.json` in the repo overrides `BASE_FAMILY`).
+**Edit the starting family in code:** change `BASE_FAMILY` and `MEMORIES` (and bump `dataVersion` in `CONFIG`) at the top of `script.js` (a `family.json` in the repo overrides `BASE_FAMILY`).

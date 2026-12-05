@@ -12,49 +12,47 @@
 
 const CONFIG = {
   adminId: "adarsh",
+  adminName: "Adarsh",
+  // The person the tree is centred on (selected when the site opens)
+  rootId: "rajan",
+  // Bump this when BASE_FAMILY is replaced, so old browser copies are dropped
+  dataVersion: 2,
   // Default admin PIN is 2580. Change it in Settings (as admin).
   adminPinHash: "87ffe1bb8a6ba",
 };
 
 /* ---------- Base family (used until a family.json exists) ---------- */
 const BASE_FAMILY = [
-  { id: "raman", name: "Raman Nair", short: "Raman Nair", born: 1920, died: 1990, role: "Great-Grandfather", photo: "raman", spouse: "lakshmi" },
-  { id: "lakshmi", name: "Lakshmi Amma", short: "Lakshmi Amma", born: 1922, died: 1995, role: "Great-Grandmother", photo: "lakshmi", spouse: "raman" },
-  { id: "knair", name: "Krishnan Nair", short: "Krishnan Nair", born: 1921, died: 1993, role: "Great-Grandfather", photo: "krishnan-nair", spouse: "devaki" },
-  { id: "devaki", name: "Devaki Amma", short: "Devaki Amma", born: 1923, died: 1998, role: "Great-Grandmother", photo: "devaki", spouse: "knair" },
-  { id: "sonan", name: "Sonan Nair", short: "Sonan Nair", born: 1950, died: 2010, role: "Grandfather", photo: "sonan", parents: ["raman", "lakshmi"], spouse: "meenakshi" },
-  { id: "meenakshi", name: "Meenakshi Amma", short: "Meenakshi Amma", born: 1952, died: 2018, role: "Grandmother", photo: "meenakshi", spouse: "sonan" },
-  { id: "ravi", name: "Ravi Nair", short: "Ravi Nair", born: 1951, died: 2015, role: "Grandfather", photo: "ravi", parents: ["knair", "devaki"], spouse: "anitha" },
-  { id: "anitha", name: "Anitha Amma", short: "Anitha Amma", born: 1953, role: "Grandmother", photo: "anitha", spouse: "ravi" },
-  { id: "krishnan", name: "Krishnan Nair", short: "Krishnan", born: 1978, role: "Father", photo: "krishnan", parents: ["sonan", "meenakshi"], spouse: "priya" },
-  { id: "priya", name: "Priya Krishnan", short: "Priya", born: 1980, role: "Mother", photo: "priya", parents: ["ravi", "anitha"], spouse: "krishnan" },
-  {
-    id: "adarsh", name: "Adarsh Nair", short: "Adarsh", born: 2009, bornFull: "June 11, 2009", role: "Grandson", photo: "adarsh", large: "adarsh-large",
-    parents: ["krishnan", "priya"], phone: "+91 98765 43210", email: "adarsh@gmail.com", address: "Thalassery, Kerala",
-    about: "A tech enthusiast, gamer and lifelong learner. 💜",
-  },
-  { id: "ananya", name: "Ananya Nair", short: "Ananya", born: 2011, role: "Granddaughter", photo: "ananya", parents: ["krishnan", "priya"], address: "Thalassery, Kerala" },
-  { id: "akhil", name: "Akhil Nair", short: "Akhil", born: 2014, role: "Grandson", photo: "akhil", parents: ["krishnan", "priya"], address: "Thalassery, Kerala" },
+  { id: "kunjikannan", name: "Kunjikannan", short: "Kunjikannan", role: "Father", spouse: "lakshmikutty" },
+  { id: "lakshmikutty", name: "Lakshmi Kutty", short: "Lakshmi Kutty", role: "Mother", spouse: "kunjikannan" },
+  // Children – Rajan sits in the middle so he is the centre of the tree
+  { id: "savithri", name: "Savithri", short: "Savithri", role: "Daughter", parents: ["kunjikannan", "lakshmikutty"] },
+  { id: "sathi", name: "Sathi", short: "Sathi", role: "Daughter", parents: ["kunjikannan", "lakshmikutty"] },
+  { id: "sumathi", name: "Sumathi", short: "Sumathi", role: "Daughter", parents: ["kunjikannan", "lakshmikutty"] },
+  { id: "rajan", name: "Rajan", short: "Rajan", role: "Son", parents: ["kunjikannan", "lakshmikutty"] },
+  { id: "shyla", name: "Shyla", short: "Shyla", role: "Daughter", parents: ["kunjikannan", "lakshmikutty"] },
+  { id: "sheela", name: "Sheela", short: "Sheela", role: "Daughter", parents: ["kunjikannan", "lakshmikutty"] },
+  { id: "sheeja", name: "Sheeja", short: "Sheeja", role: "Daughter", parents: ["kunjikannan", "lakshmikutty"] },
 ];
 
 const MEMORIES = [
-  { title: "Onam Celebration", date: "Aug 26, 2025", img: "mem-onam", people: ["krishnan", "priya", "adarsh", "ananya", "akhil", "anitha"] },
-  { title: "Family Trip", date: "Dec 25, 2024", img: "mem-trip", people: ["krishnan", "priya", "adarsh", "ananya", "akhil"] },
-  { title: "Birthday", date: "Jun 11, 2024", img: "mem-birthday", people: ["adarsh"] },
-  { title: "Together Always", date: "Jan 1, 2024", img: "mem-together", people: ["krishnan", "priya", "anitha"] },
+  { title: "Onam Celebration", date: "Aug 26, 2025", img: "mem-onam", people: [] },
+  { title: "Family Trip", date: "Dec 25, 2024", img: "mem-trip", people: [] },
+  { title: "Birthday", date: "Jun 11, 2024", img: "mem-birthday", people: [] },
+  { title: "Together Always", date: "Jan 1, 2024", img: "mem-together", people: [] },
 ];
-const GEN_NAMES = ["", "Great-Grandparents", "Grandparents", "Parents", "Children", "Grandchildren", "Great-Grandchildren"];
+const GEN_NAMES = ["", "Parents", "Rajan & his sisters", "Next generation", "Grandchildren", "Great-Grandchildren"];
 
 let FAMILY = [];
 let session = null;
-let selected = CONFIG.adminId;
+let selected = CONFIG.rootId;
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const byId = (id) => FAMILY.find((p) => p.id === id);
-const years = (p) => `(${p.born ?? "?"} – ${p.died ?? ""})`;
+const years = (p) => (p.born || p.died ? `(${p.born ?? "?"} – ${p.died ?? ""})` : "");
 const firstName = (p) => (p ? String(p.short || p.name).split(" ")[0] : "");
 const isAdmin = () => session?.type === "admin";
 const store = {
@@ -337,7 +335,7 @@ function setupTilt() {
    PROFILE
    ========================================================= */
 function select(id, scroll) {
-  const p = byId(id) || byId(CONFIG.adminId) || FAMILY[0];
+  const p = byId(id) || byId(CONFIG.rootId) || FAMILY[0];
   if (!p) return;
   selected = p.id;
   $$(".person").forEach((el) => el.classList.toggle("selected", el.dataset.id === p.id));
@@ -366,7 +364,7 @@ function select(id, scroll) {
 function timelineEvents() {
   const ev = [];
   FAMILY.forEach((p) => {
-    if (p.born) ev.push([+p.born, `${p.name} was born${p.id === CONFIG.adminId ? " ❤️" : ""}`]);
+    if (p.born) ev.push([+p.born, `${p.name} was born${p.id === CONFIG.rootId ? " ❤️" : ""}`]);
     if (p.died) ev.push([+p.died, `${p.name} passed away`]);
   });
   return ev;
@@ -524,7 +522,7 @@ function setupLogin() {
     overlay.classList.remove("show");
     $("#memberLogin").reset(); $("#adminLogin").reset();
     applySession(); buildPanels(); renderVisitors(); renderChat();
-    select(session.id && byId(session.id) ? session.id : CONFIG.adminId);
+    select(session.id && byId(session.id) ? session.id : CONFIG.rootId);
     toast(msg);
   };
   $("#memberLogin").addEventListener("submit", (e) => {
@@ -542,7 +540,7 @@ function setupLogin() {
   $("#adminLogin").addEventListener("submit", (e) => {
     e.preventDefault();
     if (hash("family:" + e.target.pin.value.trim()) !== pinHash()) { $("#loginErr").textContent = "Wrong PIN. Try again."; e.target.pin.select(); return; }
-    session = { type: "admin", id: CONFIG.adminId, name: byId(CONFIG.adminId)?.name || "Admin", at: Date.now() };
+    session = { type: "admin", id: byId(CONFIG.adminId) ? CONFIG.adminId : null, name: byId(CONFIG.adminId)?.name || CONFIG.adminName, at: Date.now() };
     store.set("of-session", session);
     cleanAdminUrl();
     finishLogin("Signed in as admin 👑");
@@ -597,7 +595,7 @@ function openMemberForm(id) {
   f.reset();
   $("#mfTitle").textContent = id ? `Edit ${p.name}` : "Add Family Member";
   $("#mfSave").textContent = id ? "Save" : "Add to tree";
-  $("#mfDelete").hidden = !id || id === CONFIG.adminId;
+  $("#mfDelete").hidden = !id || id === CONFIG.rootId;
 
   const others = FAMILY.filter((q) => q.id !== id);
   const couples = [], seen = new Set();
@@ -642,7 +640,7 @@ function setupMemberForm() {
     const p = byId(editingId);
     if (!p || !confirm(`Remove ${p.name} from the family tree?`)) return;
     FAMILY = FAMILY.filter((q) => q.id !== p.id);
-    saveFamily(); modal.close(); refreshAll(CONFIG.adminId);
+    saveFamily(); modal.close(); refreshAll(CONFIG.rootId);
     toast(`${p.name} removed`);
   };
   f.addEventListener("submit", (e) => {
@@ -692,11 +690,7 @@ function refreshAll(sel) {
 /* =========================================================
    CHAT
    ========================================================= */
-const seedMsgs = [
-  { from: "priya", t: "Don't forget, Onam lunch at the tharavad this year! 🌼", time: "9:12 AM" },
-  { from: "krishnan", t: "I'll bring the banana leaves 😄", time: "9:20 AM" },
-  { from: "anitha", t: "Adarsh, please send me the trip photos.", time: "10:02 AM" },
-];
+const seedMsgs = [];
 const myChatKey = () => (session?.id ? session.id : "guest:" + (session?.name || "Guest"));
 function renderChat() {
   const msgs = store.get("of-chat", seedMsgs);
@@ -771,7 +765,7 @@ function setupSettings() {
       const data = JSON.parse(await file.text());
       if (!Array.isArray(data.family)) throw new Error();
       FAMILY = data.family; if (data.adminPinHash) store.set("of-pin", data.adminPinHash);
-      saveFamily(); refreshAll(CONFIG.adminId); toast("Family imported ✓");
+      saveFamily(); refreshAll(CONFIG.rootId); toast("Family imported ✓");
     } catch { toast("That file isn't a valid family.json"); }
     e.target.value = "";
   };
@@ -795,6 +789,11 @@ async function loadFamily() {
       if (Array.isArray(data.family) && data.family.length) fromFile = data.family;
     }
   } catch {}
+  // Drop copies of the old sample family saved in this browser
+  if (store.get("of-data-version", 0) !== CONFIG.dataVersion) {
+    store.del("of-family"); store.del("of-chat");
+    store.set("of-data-version", CONFIG.dataVersion);
+  }
   const local = store.get("of-family", null);
   if (Array.isArray(local) && local.length) return local;
   return fromFile || JSON.parse(JSON.stringify(BASE_FAMILY));
@@ -808,7 +807,7 @@ async function init() {
   setupLogin();
   buildPanels();
   renderMemories();
-  select(session?.id && byId(session.id) ? session.id : CONFIG.adminId);
+  select(session?.id && byId(session.id) ? session.id : CONFIG.rootId);
   setupTilt();
   setupSearch();
   setupMemberForm();

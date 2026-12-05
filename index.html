@@ -39,7 +39,7 @@
         <a href="#memories" data-view="memories"><span class="ico">▣</span>Memories</a>
         <a href="#gallery" data-view="gallery"><span class="ico">▦</span>Gallery</a>
         <a href="#timeline" data-view="timeline"><span class="ico">◷</span>Timeline</a>
-        <a href="#messages" data-view="messages"><span class="ico">✉</span>Messages <b class="badge" id="msgBadge">3</b></a>
+        <a href="#messages" data-view="messages"><span class="ico">✉</span>Messages <b class="badge hide" id="msgBadge">0</b></a>
         <a href="#calendar" data-view="calendar"><span class="ico">▤</span>Calendar</a>
         <a href="#settings" data-view="settings"><span class="ico">⚙</span>Settings</a>
         <a href="#about" data-view="about"><span class="ico">ⓘ</span>About Us</a>
@@ -67,9 +67,7 @@
           <button class="bell" id="bellBtn" aria-label="Notifications">🔔<i class="dot"></i></button>
           <div class="notif" id="notif">
             <h4>Notifications</h4>
-            <p>🎂 Adarsh's birthday is on June 11</p>
-            <p>📸 4 new photos added to “Onam Celebration”</p>
-            <p>💬 Priya sent you a message</p>
+            <p>🌳 Welcome to Rajan's family tree</p>
           </div>
           <button class="me" id="meBtn"><img id="meImg" src="assets/img/adarsh.jpg" alt="Me" /><span>⌄</span></button>
         </div>
@@ -102,21 +100,21 @@
           <aside class="profile" id="profile">
             <button class="icon-btn edit-pen admin-only" id="penBtn" aria-label="Edit">✎</button>
             <div class="p-head">
-              <img id="pPhoto" src="assets/img/adarsh-large.jpg" alt="" />
+              <img id="pPhoto" src="" alt="" />
               <div>
-                <h3 id="pName">Adarsh Nair</h3>
-                <span class="pill" id="pRole">Grandson</span>
+                <h3 id="pName">Rajan</h3>
+                <span class="pill" id="pRole">Son</span>
               </div>
             </div>
             <dl class="p-info">
-              <div><dt><i>📅</i>Born On</dt><dd id="pBorn">June 11, 2009</dd></div>
-              <div><dt><i>📞</i>Phone Number</dt><dd><span id="pPhone">+91 98765 43210</span><button class="copy" data-copy="pPhone" title="Copy">⧉</button></dd></div>
-              <div><dt><i>✉</i>Email</dt><dd><span id="pEmail">adarsh@gmail.com</span><button class="copy" data-copy="pEmail" title="Copy">⧉</button></dd></div>
-              <div><dt><i>📍</i>Address</dt><dd id="pAddress">Thalassery, Kerala</dd></div>
-              <div><dt><i>⚇</i><span id="pParentsLabel">Parents</span></dt><dd id="pParents">Krishnan &amp; Priya</dd></div>
+              <div><dt><i>📅</i>Born On</dt><dd id="pBorn">—</dd></div>
+              <div><dt><i>📞</i>Phone Number</dt><dd><span id="pPhone">—</span><button class="copy" data-copy="pPhone" title="Copy">⧉</button></dd></div>
+              <div><dt><i>✉</i>Email</dt><dd><span id="pEmail">—</span><button class="copy" data-copy="pEmail" title="Copy">⧉</button></dd></div>
+              <div><dt><i>📍</i>Address</dt><dd id="pAddress">Kerala</dd></div>
+              <div><dt><i>⚇</i><span id="pParentsLabel">Parents</span></dt><dd id="pParents">Kunjikannan &amp; Lakshmi Kutty</dd></div>
             </dl>
-            <h4 id="pAboutTitle">About Adarsh</h4>
-            <p class="p-about" id="pAbout">A tech enthusiast, gamer and lifelong learner. 💜</p>
+            <h4 id="pAboutTitle">About Rajan</h4>
+            <p class="p-about" id="pAbout"></p>
             <div class="p-actions">
               <button class="btn primary" id="viewMemBtn">▣ View Memories</button>
               <button class="btn ghost admin-only" id="editBtn">✎ Edit Profile</button>
@@ -142,7 +140,7 @@
 
       <!-- ---------- OTHER VIEWS ---------- -->
       <section class="view" id="view-tree">
-        <div class="page-head row"><div><h2>Family Members</h2><p>Everyone in the Nair family, by generation.</p></div><button class="btn primary admin-only" data-add-member>＋ Add Member</button></div>
+        <div class="page-head row"><div><h2>Family Members</h2><p>Everyone in Rajan's family, by generation.</p></div><button class="btn primary admin-only" data-add-member>＋ Add Member</button></div>
         <div id="genList"></div>
       </section>
 
@@ -157,7 +155,7 @@
       </section>
 
       <section class="view" id="view-timeline">
-        <div class="page-head"><h2>Family Timeline</h2><p>A century of the Nair family.</p></div>
+        <div class="page-head"><h2>Family Timeline</h2><p>Our family through the years.</p></div>
         <ul class="tl big" id="tlFull"></ul>
       </section>
 
@@ -203,7 +201,7 @@
       <section class="view" id="view-about">
         <div class="page-head"><h2>About Us</h2><p>Why Family exists.</p></div>
         <div class="card-box about">
-          <p>Family keeps the story of the Nair family in one place — from Raman Nair and Lakshmi Amma, born in the 1920s, to the youngest, Akhil. Click anyone on the tree to see their profile, browse memories together, and remember the ones we've lost.</p>
+          <p>Family keeps the story of Rajan's family in one place — from his parents, Kunjikannan and Lakshmi Kutty, to Rajan and his sisters Savithri, Sathi, Sumathi, Shyla, Sheela and Sheeja, and every branch that grows from them. Click anyone on the tree to see their profile, browse memories together, and remember the ones we've lost.</p>
           <p class="muted">Made with love in Kerala. 💜</p>
         </div>
       </section>
