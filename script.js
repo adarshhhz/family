@@ -319,7 +319,7 @@ function setupTilt() {
   const layers = [$("#cards"), $("#links")];
   const scene = $("#scene");
   stage.addEventListener("mousemove", (e) => {
-    if (!settings.tilt || stage.classList.contains("mode-2d")) return;
+    if (!settings.tilt) return;
     const r = stage.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
     layers.forEach((l) => (l.style.transform = `rotateY(${nx * 6}deg) rotateX(${-ny * 5}deg)`));
@@ -717,14 +717,7 @@ function setupChat() {
 /* =========================================================
    SETTINGS
    ========================================================= */
-const settings = store.get("of-settings", { three: true, tilt: true, years: true });
-function setMode(mode) {
-  const stage = $("#stage");
-  stage.classList.toggle("mode-3d", mode === "3d");
-  stage.classList.toggle("mode-2d", mode === "2d");
-  $$("#viewToggle button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
-  $("#cards").style.transform = ""; $("#links").style.transform = "";
-}
+const settings = store.get("of-settings", { tilt: true, years: true });
 function renderVisitors() {
   const v = store.get("of-visitors", []);
   $("#visitorList").innerHTML = v.length
@@ -732,12 +725,10 @@ function renderVisitors() {
     : `<li class="muted">No member sign-ins on this device yet.</li>`;
 }
 function setupSettings() {
-  $("#set3d").checked = settings.three;
   $("#setTilt").checked = settings.tilt;
   $("#setYears").checked = settings.years;
   document.body.classList.toggle("hide-years", !settings.years);
   const save = () => store.set("of-settings", settings);
-  $("#set3d").onchange = (e) => { settings.three = e.target.checked; save(); setMode(settings.three ? "3d" : "2d"); };
   $("#setTilt").onchange = (e) => { settings.tilt = e.target.checked; save(); };
   $("#setYears").onchange = (e) => { settings.years = e.target.checked; save(); document.body.classList.toggle("hide-years", !settings.years); drawLinks(); };
 
@@ -853,9 +844,7 @@ async function init() {
   setupChat();
   setupSettings();
   renderVisitors();
-  setMode(settings.three ? "3d" : "2d");
 
-  $$("#viewToggle button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
   $$("#nav a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(a.dataset.view); }));
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-goto]");

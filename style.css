@@ -141,20 +141,13 @@ img { display: block; }
 }
 .hero-title p { margin: 2px 0 0; font-size: 15px; color: #efeaff; }
 
-.toggle {
-  position: absolute; right: 18px; top: 18px; z-index: 6;
-  display: flex; gap: 4px; padding: 4px; border-radius: 26px;
-  background: rgba(20, 14, 46, .8); border: 1px solid var(--line); backdrop-filter: blur(6px);
-}
-.toggle button { border: 0; background: none; padding: 8px 14px; border-radius: 20px; font-size: 13.5px; font-weight: 500; }
-.toggle button.on { background: linear-gradient(135deg, #8a6bff, #6a48f5); box-shadow: 0 4px 16px -4px var(--glow); }
 
 .stage-scroll { display: flex; overflow-x: auto; overflow-y: hidden; height: 100%; scrollbar-width: thin; }
 .stage-scroll > .stage { flex: none; margin: auto; zoom: var(--zoom, 1); }
 
 /* zoom controls */
 .zoom {
-  position: absolute; right: 18px; bottom: 18px; z-index: 6;
+  position: absolute; right: 18px; top: 18px; z-index: 6;
   display: flex; gap: 2px; padding: 4px; border-radius: 22px;
   background: rgba(20, 14, 46, .85); border: 1px solid var(--line); backdrop-filter: blur(6px);
 }
@@ -175,16 +168,6 @@ img { display: block; }
 .cards { z-index: 3; transform-style: preserve-3d; transition: transform .25s ease-out; }
 
 .links path { fill: none; stroke: #ffd889; stroke-width: 2.2; filter: drop-shadow(0 0 4px #ffbf4d) drop-shadow(0 0 8px #ffa83a88); }
-.mode-2d .links path { stroke: var(--purple2); filter: drop-shadow(0 0 5px var(--glow)); }
-
-/* 2D mode */
-.mode-2d .scene { opacity: 0; }
-.stage.mode-2d {
-  background:
-    radial-gradient(circle at 50% 40%, rgba(123, 92, 255, .14), transparent 60%),
-    linear-gradient(rgba(160, 130, 255, .06) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, rgba(160, 130, 255, .06) 1px, transparent 1px) 0 0 / 32px 32px;
-}
 
 /* ============ PERSON CARD ============ */
 .person {
@@ -212,7 +195,6 @@ img { display: block; }
 .person.hit { animation: pulse 1.2s ease 2; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(255, 215, 140, .5), 0 0 30px 10px rgba(255, 200, 100, .6); } }
 .person.deceased img { filter: saturate(.75); }
-.mode-2d .person { border-color: rgba(164, 135, 255, .55); box-shadow: 0 8px 20px -6px #000c; }
 
 /* ============ PROFILE ============ */
 .profile {
@@ -360,10 +342,9 @@ dialog::backdrop { background: rgba(8, 5, 20, .7); backdrop-filter: blur(4px); }
   .profile .p-info { margin-top: 20px; }
   .p-head img { width: 110px; height: 130px; }
   .panels { grid-template-columns: minmax(0, 1fr); }
-  .toggle { top: 84px; left: 26px; right: auto; }
   .stage { min-height: 600px; }
-  .stage-scroll { padding-top: 176px; }
-  .zoom { top: 132px; left: 26px; right: auto; bottom: auto; }
+  .stage-scroll { padding-top: 132px; }
+  .zoom { top: 84px; left: 26px; right: auto; }
   .stage-wrap { min-height: 0; }
   .panels .panel:first-child { grid-column: auto; }
   .hero-title h2 { font-size: 24px; }
