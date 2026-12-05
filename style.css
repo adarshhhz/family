@@ -591,7 +591,7 @@ body.tree-full .full-btn { background: rgba(120, 40, 30, .85) !important; }
 .tree-label span::before, .tree-label span::after { content: "❖"; position: absolute; top: 50%; translate: 0 -50%; font-size: 9px; color: var(--gold); }
 .tree-label span::before { left: 7px; } .tree-label span::after { right: 7px; }
 .tree-label[hidden] { display: none; }
-.tree-label.strength { left: 50%; top: 90%; }
+.tree-label.strength { left: 50%; top: 86%; }
 
 /* links: glowing gold */
 .links path { stroke: #f6c867; stroke-width: 2; filter: drop-shadow(0 0 3px #ffb83d) drop-shadow(0 0 7px #ff9d2e99); }

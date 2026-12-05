@@ -174,90 +174,141 @@ function relayout() {
    ========================================================= */
 function buildScene() {
   const svg = $("#sceneSvg");
-  let seed = 7;
+  let seed = 11;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const f1 = (n) => n.toFixed(1);
   const parts = [];
   parts.push(`
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#04060d"/><stop offset=".45" stop-color="#0a1020"/>
-      <stop offset=".72" stop-color="#18203a"/><stop offset="1" stop-color="#0b0e16"/>
+      <stop offset="0" stop-color="#03050c"/><stop offset=".4" stop-color="#0a1226"/>
+      <stop offset=".7" stop-color="#16213a"/><stop offset="1" stop-color="#0a0f19"/>
     </linearGradient>
-    <radialGradient id="leafA" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#78b04c"/><stop offset=".55" stop-color="#2f6a2b"/><stop offset="1" stop-color="#10300f"/></radialGradient>
-    <radialGradient id="leafB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5e9a3e"/><stop offset=".6" stop-color="#245a22"/><stop offset="1" stop-color="#0c260e"/></radialGradient>
-    <radialGradient id="leafD" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#22502a"/><stop offset="1" stop-color="#08190a"/></radialGradient>
-    <radialGradient id="leafC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a6cf62"/><stop offset=".5" stop-color="#3f8034"/><stop offset="1" stop-color="#173f18"/></radialGradient>
-    <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b2516"/><stop offset=".45" stop-color="#7a5232"/><stop offset=".7" stop-color="#5a3a22"/><stop offset="1" stop-color="#2e1c10"/></linearGradient>
-    <radialGradient id="lamp"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb84d" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
-    <radialGradient id="halo"><stop offset="0" stop-color="#ffc35e" stop-opacity=".3"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5c40"/><stop offset="1" stop-color="#241e14"/></linearGradient>
+    <radialGradient id="moon" cx=".82" cy=".1" r=".45"><stop offset="0" stop-color="#8ea6d8" stop-opacity=".35"/><stop offset="1" stop-color="#8ea6d8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lfLit" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#9cbf5a"/><stop offset=".45" stop-color="#4c7f2c"/><stop offset="1" stop-color="#163a14"/></radialGradient>
+    <radialGradient id="lfA" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#6c9a3e"/><stop offset=".55" stop-color="#2f6024"/><stop offset="1" stop-color="#0f2a10"/></radialGradient>
+    <radialGradient id="lfB" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5d8f3a"/><stop offset=".6" stop-color="#2a5622"/><stop offset="1" stop-color="#0b220c"/></radialGradient>
+    <radialGradient id="lfD" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#21452a"/><stop offset="1" stop-color="#06140a"/></radialGradient>
+    <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22140b"/><stop offset=".3" stop-color="#5b3b21"/><stop offset=".55" stop-color="#7d5532"/><stop offset=".8" stop-color="#4a2f1a"/><stop offset="1" stop-color="#1c1009"/></linearGradient>
+    <linearGradient id="branch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3019"/><stop offset="1" stop-color="#2a1a0d"/></linearGradient>
+    <radialGradient id="lamp"><stop offset="0" stop-color="#ffe6a6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb84d" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#ffc35e" stop-opacity=".42"/><stop offset=".5" stop-color="#ff9f3a" stop-opacity=".12"/><stop offset="1" stop-color="#ff9f3a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2c4a"/><stop offset="1" stop-color="#070b14"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7552"/><stop offset="1" stop-color="#2c2418"/></linearGradient>
+    <filter id="blur8" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
   </defs>
-  <rect width="1100" height="620" fill="url(#sky)"/>`);
-  for (let i = 0; i < 110; i++) {
-    const x = rnd() * 1100, y = rnd() * 300, r = rnd() * 1.3 + 0.3;
-    parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(0.3 + rnd() * 0.7).toFixed(2)}"><animate attributeName="opacity" values="1;.25;1" dur="${(2 + rnd() * 4).toFixed(1)}s" repeatCount="indefinite" begin="${(rnd() * 3).toFixed(1)}s"/></circle>`);
-  }
-  parts.push(`<g fill="#8fa3cf" opacity=".07"><ellipse cx="180" cy="250" rx="200" ry="26"/><ellipse cx="930" cy="230" rx="220" ry="30"/><ellipse cx="560" cy="330" rx="300" ry="22"/></g>`);
-  parts.push(`<path d="M0 420 L90 360 L170 395 L260 330 L360 400 L440 370 L520 410 L620 360 L720 400 L820 340 L920 390 L1010 350 L1100 380 L1100 620 L0 620Z" fill="#161c2e" opacity=".9"/>`);
-  parts.push(`<path d="M0 455 L120 410 L230 445 L330 405 L450 450 L560 425 L680 455 L800 415 L920 450 L1030 420 L1100 440 L1100 620 L0 620Z" fill="#0f1322"/>`);
-  parts.push(`<rect y="480" width="1100" height="140" fill="#0a0f19"/>`);
-  parts.push(`<path d="M0 500 Q140 470 280 505 T560 495 T840 505 T1100 495 L1100 620 L0 620Z" fill="#0d1a11"/>`);
-  const house = (x, y, s, lit) => `
-    <g transform="translate(${x} ${y}) scale(${s})">
-      <path d="M-70 0 L0 -55 L70 0Z" fill="#17161d"/><rect x="-58" y="0" width="116" height="70" fill="#1f1d26"/>
-      <path d="M-80 4 L0 -62 L80 4" fill="none" stroke="#0e0d12" stroke-width="10"/>
-      ${lit.map(([wx, wy]) => `<rect x="${wx}" y="${wy}" width="18" height="22" fill="#ffc768"/><rect x="${wx - 6}" y="${wy - 6}" width="30" height="34" fill="url(#lamp)" opacity=".6"/>`).join("")}
-    </g>`;
-  parts.push(house(110, 470, 0.75, [[-40, 18], [20, 18]]));
-  parts.push(house(1000, 440, 1.15, [[-44, 12], [-12, 12], [24, 12], [-44, 44], [24, 44]]));
-  for (let i = 0; i < 16; i++) {
-    const x = rnd() * 1100; if (x > 300 && x < 800) continue;
-    const h = 30 + rnd() * 40;
-    parts.push(`<ellipse cx="${x}" cy="${480 - h / 2}" rx="${h / 3}" ry="${h / 2}" fill="#16301f" opacity=".9"/>`);
-  }
-  parts.push(`<ellipse cx="550" cy="270" rx="430" ry="300" fill="url(#halo)"/>`);
-  parts.push(`
-    <path d="M500 600 C510 520 520 440 515 360 C505 320 470 290 420 270 L430 258 C480 272 515 290 530 320 C535 280 530 240 520 200 L540 196 C552 240 556 285 552 320 C570 285 610 262 665 250 L672 262 C620 280 585 310 575 350 C572 440 590 520 605 600Z" fill="url(#bark)"/>
-    <path d="M500 600 C470 600 430 606 400 612 L700 612 C670 606 630 600 605 600Z" fill="#3b2516"/>
-    <path d="M530 400 C528 450 535 520 540 590 M560 380 C566 450 570 520 575 595" stroke="#2c1a0e" stroke-width="3" fill="none" opacity=".6"/>
-    <ellipse cx="555" cy="470" rx="70" ry="60" fill="url(#lamp)" opacity=".55"><animate attributeName="opacity" values=".55;.3;.55" dur="4s" repeatCount="indefinite"/></ellipse>
-    <path d="M555 492 C520 468 522 440 540 440 C549 440 553 447 555 452 C557 447 561 440 570 440 C588 440 590 468 555 492Z" fill="none" stroke="#ffd27a" stroke-width="3.2" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #ffb53d)"/>
-    <ellipse cx="555" cy="598" rx="120" ry="22" fill="url(#lamp)" opacity=".45"/>`);
-  const leaves = [];
-  for (let i = 0; i < 1400; i++) {
-    const a = rnd() * Math.PI * 2, d = Math.pow(rnd(), 0.6);
-    const x = 550 + Math.cos(a) * d * 390 * (0.85 + rnd() * 0.2);
-    const y = 255 + Math.sin(a) * d * 210 * (0.85 + rnd() * 0.2);
-    if (y > 430) continue;
-    const base = i < 220;
-    leaves.push({ x, y, r: base ? 20 + rnd() * 22 : 5 + rnd() * 10, g: base ? "leafD" : ["leafA", "leafB", "leafC"][Math.floor(rnd() * 3)], o: base ? 1 : 0.95 });
-  }
-  parts.push(`<g>${leaves.map((l) => `<circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="${l.r.toFixed(1)}" fill="url(#${l.g})" opacity="${l.o}"/>`).join("")}</g>`);
-  for (let i = 0; i < 110; i++) {
-    const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd());
-    const fx = (550 + Math.cos(a) * d * 370).toFixed(1), fy = (250 + Math.sin(a) * d * 195).toFixed(1);
-    parts.push(`<circle cx="${fx}" cy="${fy}" r="${(4 + rnd() * 4).toFixed(1)}" fill="url(#lamp)" opacity=".55"/><circle cx="${fx}" cy="${fy}" r="${(0.9 + rnd() * 1.3).toFixed(1)}" fill="#ffe08a"><animate attributeName="opacity" values="1;.35;1" dur="${(1.8 + rnd() * 3).toFixed(1)}s" begin="${(rnd() * 3).toFixed(1)}s" repeatCount="indefinite"/></circle>`);
-  }
-  parts.push(`
-    <ellipse cx="550" cy="606" rx="440" ry="30" fill="#14110c"/>
-    <ellipse cx="550" cy="596" rx="430" ry="28" fill="url(#stone)"/>
-    <ellipse cx="550" cy="590" rx="400" ry="20" fill="#3b3222"/>
-    <ellipse cx="550" cy="588" rx="380" ry="16" fill="#16261a"/>`);
-  const flowerCols = ["#ff7ab6", "#ffd36b", "#c48bff", "#ff8a5c", "#ffffff"];
+  <rect width="1100" height="620" fill="url(#sky)"/>
+  <rect width="1100" height="620" fill="url(#moon)"/>`);
+  // stars
   for (let i = 0; i < 90; i++) {
-    const side = rnd() < 0.5 ? -1 : 1;
-    const x = 550 + side * (120 + rnd() * 300), y = 570 + rnd() * 30;
-    parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.6 + rnd() * 2).toFixed(1)}" fill="${flowerCols[Math.floor(rnd() * 5)]}" opacity=".85"/>`);
+    const x = rnd() * 1100, y = rnd() * 260, r = rnd() * 1.1 + 0.3;
+    parts.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(0.25 + rnd() * 0.6).toFixed(2)}"><animate attributeName="opacity" values="1;.25;1" dur="${(2 + rnd() * 4).toFixed(1)}s" repeatCount="indefinite" begin="${(rnd() * 3).toFixed(1)}s"/></circle>`);
   }
-  const lantern = (x, y) => `
-    <g transform="translate(${x} ${y})">
-      <circle r="70" fill="url(#lamp)" opacity=".7"><animate attributeName="opacity" values=".7;.5;.7" dur="3s" repeatCount="indefinite"/></circle>
-      <rect x="-3" y="10" width="6" height="40" fill="#2d2418"/>
-      <path d="M-14 -16 L14 -16 L10 12 L-10 12Z" fill="#ffd98a"/><path d="M-18 -16 L0 -30 L18 -16Z" fill="#3a2c1c"/><rect x="-12" y="12" width="24" height="5" fill="#3a2c1c"/>
-    </g>`;
-  parts.push(lantern(265, 540), lantern(835, 540));
-  for (let i = 0; i < 26; i++) {
-    const x = 200 + rnd() * 700, y = 150 + rnd() * 400;
+  // soft night clouds
+  const cloud = (x, y, w, o) => {
+    let g = "";
+    for (let i = 0; i < 6; i++) g += `<ellipse cx="${f1(x + (rnd() - 0.5) * w)}" cy="${f1(y + (rnd() - 0.5) * 18)}" rx="${f1(w * (0.25 + rnd() * 0.25))}" ry="${f1(12 + rnd() * 14)}"/>`;
+    return `<g fill="#3a4a72" opacity="${o}" filter="url(#blur8)">${g}</g>`;
+  };
+  parts.push(cloud(140, 110, 260, 0.35), cloud(960, 80, 280, 0.4), cloud(760, 190, 220, 0.22), cloud(260, 230, 200, 0.2));
+  // distant hills
+  parts.push(`<path d="M0 400 L80 360 L170 380 L250 340 L340 375 L420 350 L520 385 L640 350 L740 380 L840 335 L930 370 L1020 340 L1100 360 L1100 620 L0 620Z" fill="#111a2c"/>`);
+  // misty forest on both sides
+  const forest = (x0, x1, base, hMin, hMax, col) => {
+    let g = "";
+    for (let x = x0; x < x1; x += 14 + rnd() * 16) {
+      const h = hMin + rnd() * (hMax - hMin), w = h * (0.32 + rnd() * 0.18);
+      g += rnd() < 0.5
+        ? `<path d="M${f1(x - w)} ${base} Q${f1(x - w * 0.6)} ${f1(base - h * 0.6)} ${f1(x)} ${f1(base - h)} Q${f1(x + w * 0.6)} ${f1(base - h * 0.6)} ${f1(x + w)} ${base}Z"/>`
+        : `<ellipse cx="${f1(x)}" cy="${f1(base - h * 0.55)}" rx="${f1(w)}" ry="${f1(h * 0.55)}"/><rect x="${f1(x - 2)}" y="${f1(base - h * 0.2)}" width="4" height="${f1(h * 0.2)}"/>`;
+    }
+    return `<g fill="${col}">${g}</g>`;
+  };
+  parts.push(forest(-10, 300, 470, 50, 110, "#0f1b1f"), forest(800, 1110, 470, 50, 110, "#0f1b1f"));
+  parts.push(`<ellipse cx="160" cy="455" rx="260" ry="26" fill="#9fb3d6" opacity=".08" filter="url(#blur8)"/><ellipse cx="950" cy="450" rx="260" ry="26" fill="#9fb3d6" opacity=".08" filter="url(#blur8)"/>`);
+  parts.push(forest(-10, 270, 500, 40, 90, "#08110f"), forest(830, 1110, 500, 40, 90, "#08110f"));
+  // ground and lake
+  parts.push(`<path d="M0 505 Q260 480 550 495 T1100 500 L1100 620 L0 620Z" fill="#0a150e"/>`);
+  parts.push(`<path d="M0 548 Q120 532 260 540 Q330 548 300 566 Q200 590 0 596Z" fill="url(#water)" opacity=".7"/><path d="M1100 545 Q980 530 850 540 Q780 550 815 566 Q910 590 1100 594Z" fill="url(#water)" opacity=".7"/>`);
+  for (let i = 0; i < 16; i++) {
+    const left = i < 8, x = left ? 30 + rnd() * 240 : 840 + rnd() * 230, y = 552 + rnd() * 30;
+    parts.push(`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(10 + rnd() * 26)}" height="1.2" fill="#ffd27a" opacity="${(0.25 + rnd() * 0.35).toFixed(2)}"/>`);
+  }
+  // warm light behind the tree
+  parts.push(`<ellipse cx="550" cy="300" rx="470" ry="300" fill="url(#halo)"/>`);
+
+  // ---- the great tree ----
+  const inDome = (x, y, k = 1) => ((x - 550) / (510 * k)) ** 2 + ((y - 245) / (205 * k)) ** 2 < 1 && y < 440;
+  const pickIn = (k) => { for (;;) { const x = 40 + rnd() * 1020, y = 30 + rnd() * 420; if (inDome(x, y, k)) return [x, y]; } };
+  // back canopy: big dark masses
+  const back = [];
+  for (let i = 0; i < 70; i++) { const [x, y] = pickIn(0.98); back.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(40 + rnd() * 45)}" fill="url(#lfD)"/>`); }
+  parts.push(`<g>${back.join("")}</g>`);
+  // trunk with flared roots
+  parts.push(`
+    <g>
+      <path d="M462 604 C478 540 498 470 504 408 C506 380 498 352 486 334 L516 340 C528 354 540 366 550 372 C561 362 575 348 592 334 L616 342 C603 358 596 382 597 410 C601 474 622 540 640 604Z" fill="url(#bark)"/>
+      <path d="M490 590 C440 596 390 604 318 614 L322 619 C392 615 450 609 505 600Z M500 596 C470 606 446 614 414 620 L470 620 C492 612 508 606 520 600Z" fill="#3a2414"/>
+      <path d="M612 590 C662 596 712 604 784 614 L780 619 C710 615 652 609 598 600Z M602 596 C632 606 656 614 688 620 L632 620 C610 612 594 606 582 600Z" fill="#33200f"/>
+      <path d="M512 420 C510 480 516 540 522 598 M540 400 C538 470 542 540 546 600 M572 400 C576 470 580 540 586 600 M598 430 C602 490 610 550 616 598" stroke="#1c1008" stroke-width="3" fill="none" opacity=".7"/>
+      <path d="M526 430 C524 480 528 530 532 590 M586 430 C590 490 596 540 600 590" stroke="#a37446" stroke-width="1.6" fill="none" opacity=".35"/>
+    </g>`);
+  // branches spreading from the trunk
+  const br = [
+    [550, 400, 520, 300, 360, 250, 150, 300, 22], [545, 395, 470, 260, 330, 160, 250, 140, 16],
+    [552, 380, 520, 250, 480, 150, 420, 80, 14], [555, 380, 590, 250, 640, 150, 690, 80, 14],
+    [555, 395, 640, 260, 780, 160, 860, 140, 16], [552, 400, 600, 300, 760, 250, 960, 300, 22],
+    [400, 255, 330, 250, 260, 230, 200, 210, 8], [710, 255, 790, 250, 850, 230, 910, 210, 8],
+    [440, 190, 400, 150, 360, 110, 330, 90, 7], [670, 190, 710, 150, 750, 110, 790, 90, 7],
+  ];
+  parts.push(`<g fill="none" stroke="url(#branch)" stroke-linecap="round">${br.map(([x0, y0, c1x, c1y, c2x, c2y, x1, y1, w]) =>
+    `<path d="M${x0} ${y0} C${c1x} ${c1y} ${c2x} ${c2y} ${x1} ${y1}" stroke-width="${w}"/><path d="M${x0} ${y0} C${c1x} ${c1y} ${c2x} ${c2y} ${x1} ${y1}" stroke="#8a6238" stroke-width="${f1(w * 0.18)}" opacity=".45" transform="translate(-${f1(w * 0.18)} -${f1(w * 0.12)})"/>`).join("")}</g>`);
+  // leaf clusters, lit from above and from the warm centre
+  const leaves = [];
+  for (let i = 0; i < 170; i++) {
+    const [cx, cy] = pickIn(1);
+    if (Math.abs(cx - 552) < 95 && cy > 360) { i--; continue; }
+    const R = 22 + rnd() * 26, n = 7 + Math.floor(rnd() * 6);
+    const top = cy < 170, warm = Math.hypot(cx - 550, (cy - 300) * 1.6) < 230;
+    for (let j = 0; j < n; j++) {
+      const a = rnd() * Math.PI * 2, d = rnd() * R * 0.62;
+      const g = top || (warm && rnd() < 0.5) ? "lfLit" : rnd() < 0.55 ? "lfA" : "lfB";
+      leaves.push(`<circle cx="${f1(cx + Math.cos(a) * d)}" cy="${f1(cy + Math.sin(a) * d * 0.8)}" r="${f1(R * (0.32 + rnd() * 0.3))}" fill="url(#${g})"/>`);
+    }
+  }
+  parts.push(`<g>${leaves.join("")}</g>`);
+  // golden glow washing over the middle of the canopy
+  parts.push(`<ellipse cx="550" cy="330" rx="300" ry="170" fill="#ffb347" opacity=".13" style="mix-blend-mode:screen"/>`);
+  // fairy lights
+  for (let i = 0; i < 170; i++) {
+    const [x, y] = pickIn(0.97);
+    parts.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(4 + rnd() * 5)}" fill="url(#lamp)" opacity=".55"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(0.9 + rnd() * 1.4)}" fill="#ffe08a"><animate attributeName="opacity" values="1;.3;1" dur="${(1.6 + rnd() * 3).toFixed(1)}s" begin="${(rnd() * 3).toFixed(1)}s" repeatCount="indefinite"/></circle>`);
+  }
+  parts.push(`    <ellipse cx="552" cy="470" rx="78" ry="70" fill="url(#lamp)" opacity=".6"><animate attributeName="opacity" values=".6;.35;.6" dur="4s" repeatCount="indefinite"/></ellipse>
+    <g fill="none" stroke="#ffd27a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #ffb53d) drop-shadow(0 0 14px #ff9a2e)">
+      <path d="M552 496 C516 470 518 440 537 440 C546 440 550 447 552 452 C554 447 558 440 567 440 C586 440 588 470 552 496Z"/>
+      <path d="M528 470 C512 470 506 486 518 490 C530 494 540 478 552 470 C564 462 574 446 586 450 C598 454 592 470 576 470" stroke-width="2" opacity=".85"/>
+    </g>`);
+  // stone steps up to the trunk, rocks and moss
+  parts.push(`
+    <ellipse cx="552" cy="604" rx="150" ry="20" fill="url(#lamp)" opacity=".4"/>
+    <path d="M512 590 L592 590 L600 598 L504 598Z" fill="url(#stone)"/>
+    <path d="M500 600 L604 600 L614 609 L490 609Z" fill="url(#stone)"/>
+    <path d="M486 611 L618 611 L630 620 L474 620Z" fill="url(#stone)"/>
+    <path d="M512 590 L592 590 M500 600 L604 600 M486 611 L618 611" stroke="#ffd27a" stroke-width="1" opacity=".55"/>`);
+  for (let i = 0; i < 14; i++) {
+    const side = i % 2 ? 1 : -1, x = 552 + side * (100 + rnd() * 190), y = 596 + rnd() * 18, w = 14 + rnd() * 22;
+    parts.push(`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * 0.45)}" fill="#2a2a26"/><ellipse cx="${f1(x - w * 0.2)}" cy="${f1(y - w * 0.22)}" rx="${f1(w * 0.7)}" ry="${f1(w * 0.18)}" fill="#2f4a24" opacity=".8"/>`);
+  }
+  // glowing lights along the ground
+  for (let i = 0; i <= 26; i++) {
+    const t = i / 26, x = 70 + t * 960, y = 600 - Math.sin(t * Math.PI) * 26 + (rnd() - 0.5) * 4;
+    parts.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="url(#lamp)" opacity=".7"/><circle cx="${f1(x)}" cy="${f1(y)}" r="1.8" fill="#fff0c0"><animate attributeName="opacity" values="1;.55;1" dur="${(2 + rnd() * 2).toFixed(1)}s" begin="${(rnd() * 2).toFixed(1)}s" repeatCount="indefinite"/></circle>`);
+  }
+  // fireflies
+  for (let i = 0; i < 30; i++) {
+    const x = 120 + rnd() * 860, y = 140 + rnd() * 440;
     parts.push(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.8" fill="#fff3a6"><animate attributeName="opacity" values="0;1;0" dur="${(2 + rnd() * 3).toFixed(1)}s" begin="${(rnd() * 4).toFixed(1)}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${(rnd() * 20 - 10).toFixed(0)} ${(rnd() * -20).toFixed(0)};0 0" dur="6s" repeatCount="indefinite"/></circle>`);
   }
   svg.innerHTML = parts.join("");
