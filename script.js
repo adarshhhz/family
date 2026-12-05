@@ -149,13 +149,18 @@ function layout() {
   // keep the outermost cards fully inside the stage, with a small margin
   const span = 100 - (2 * (cardPx / 2 + 18) / W) * 100;
   rows.forEach(({ seq, gaps, units }) => {
-    const S = units ? Math.max(Smin, Math.min(12.5, span / units)) : 0;
+    // spacing: never more than about one card width plus a small gap
+    const Smax = ((cardPx + 26) / W) * 100;
+    const S = units ? Math.max(Smin, Math.min(Smax, span / units)) : 0;
     let x = 50 - (units * S) / 2;
     seq.forEach((p, i) => { if (i) x += gaps[i - 1] * S; p.x = x; });
   });
   const cardH = cardPx * 0.74 + 42;
   const topPx = Math.max(H * 0.2, cardH / 2 + 34), bottomPx = H - cardH / 2 - 34;
-  FAMILY.forEach((p) => (p.y = G === 1 ? 50 : ((topPx + ((p.gen - 1) * (bottomPx - topPx)) / (G - 1)) / H) * 100));
+  // generations sit a comfortable distance apart (not stretched over the whole stage)
+  const rowGap = G > 1 ? Math.min((bottomPx - topPx) / (G - 1), cardH + 110) : 0;
+  const firstY = G > 1 ? (topPx + bottomPx) / 2 - (rowGap * (G - 1)) / 2 : H / 2;
+  FAMILY.forEach((p) => (p.y = ((firstY + (p.gen - 1) * rowGap) / H) * 100));
 }
 function relayout() {
   if (!FAMILY.length) return;
