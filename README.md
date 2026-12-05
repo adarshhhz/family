@@ -12,6 +12,6 @@ A family tree website for the Nair family: an illustrated 3D tree view, a clean 
 **Run it:** open `index.html` in a browser. No build step needed.
 
 **Publish with GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch `main` / root → Save.
-The site will be at `https://adarshhhz.github.io/Family-/`.
+The site will be at `https://adarshhhz.github.io/Family/`.
 
 **Edit the family:** change the `FAMILY`, `UNIONS` and `MEMORIES` lists at the top of `script.js`, and put photos in `assets/img/`.
