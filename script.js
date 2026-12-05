@@ -1,42 +1,40 @@
 /* =========================================================
    Family – Forever Together
-   All data lives here; edit FAMILY to change the tree.
+   ---------------------------------------------------------
+   • The admin (Adarsh) signs in with a PIN and can add,
+     edit and remove members.
+   • Everyone else signs in with their name + details and
+     can only view.
+   • Everything is saved in the browser. To share changes
+     with everyone, the admin uses Settings → "Export
+     family.json" and uploads that file to the repo.
    ========================================================= */
 
-const IMG = (f) => `assets/img/${f}.jpg`;
+const CONFIG = {
+  adminId: "adarsh",
+  // Default admin PIN is 2580. Change it in Settings (as admin).
+  adminPinHash: "87ffe1bb8a6ba",
+};
 
-// x / y are the card's centre as a % of the tree stage.
-const FAMILY = [
-  // Generation 1
-  { id: "raman", name: "Raman Nair", short: "Raman Nair", born: 1920, died: 1990, x: 34.5, y: 20, gen: 1, role: "Great-Grandfather", photo: "raman" },
-  { id: "lakshmi", name: "Lakshmi Amma", short: "Lakshmi Amma", born: 1922, died: 1995, x: 47.4, y: 20, gen: 1, role: "Great-Grandmother", photo: "lakshmi" },
-  { id: "knair", name: "Krishnan Nair", short: "Krishnan Nair", born: 1921, died: 1993, x: 65.1, y: 20, gen: 1, role: "Great-Grandfather", photo: "krishnan-nair" },
-  { id: "devaki", name: "Devaki Amma", short: "Devaki Amma", born: 1923, died: 1998, x: 77.8, y: 20, gen: 1, role: "Great-Grandmother", photo: "devaki" },
-  // Generation 2
-  { id: "sonan", name: "Sonan Nair", short: "Sonan Nair", born: 1950, died: 2010, x: 27.9, y: 41, gen: 2, role: "Grandfather", photo: "sonan", parents: ["raman", "lakshmi"] },
-  { id: "meenakshi", name: "Meenakshi Amma", short: "Meenakshi Amma", born: 1952, died: 2018, x: 43.8, y: 41, gen: 2, role: "Grandmother", photo: "meenakshi" },
-  { id: "ravi", name: "Ravi Nair", short: "Ravi Nair", born: 1951, died: 2015, x: 70.1, y: 41, gen: 2, role: "Grandfather", photo: "ravi", parents: ["knair", "devaki"] },
-  { id: "anitha", name: "Anitha Amma", short: "Anitha Amma", born: 1953, x: 83.9, y: 41, gen: 2, role: "Grandmother", photo: "anitha" },
-  // Generation 3
-  { id: "krishnan", name: "Krishnan Nair", short: "Krishnan", born: 1978, x: 49.5, y: 62.5, gen: 3, role: "Father", photo: "krishnan", parents: ["sonan", "meenakshi"] },
-  { id: "priya", name: "Priya Krishnan", short: "Priya", born: 1980, x: 63.6, y: 62.5, gen: 3, role: "Mother", photo: "priya", parents: ["ravi", "anitha"] },
-  // Generation 4
+/* ---------- Base family (used until a family.json exists) ---------- */
+const BASE_FAMILY = [
+  { id: "raman", name: "Raman Nair", short: "Raman Nair", born: 1920, died: 1990, role: "Great-Grandfather", photo: "raman", spouse: "lakshmi" },
+  { id: "lakshmi", name: "Lakshmi Amma", short: "Lakshmi Amma", born: 1922, died: 1995, role: "Great-Grandmother", photo: "lakshmi", spouse: "raman" },
+  { id: "knair", name: "Krishnan Nair", short: "Krishnan Nair", born: 1921, died: 1993, role: "Great-Grandfather", photo: "krishnan-nair", spouse: "devaki" },
+  { id: "devaki", name: "Devaki Amma", short: "Devaki Amma", born: 1923, died: 1998, role: "Great-Grandmother", photo: "devaki", spouse: "knair" },
+  { id: "sonan", name: "Sonan Nair", short: "Sonan Nair", born: 1950, died: 2010, role: "Grandfather", photo: "sonan", parents: ["raman", "lakshmi"], spouse: "meenakshi" },
+  { id: "meenakshi", name: "Meenakshi Amma", short: "Meenakshi Amma", born: 1952, died: 2018, role: "Grandmother", photo: "meenakshi", spouse: "sonan" },
+  { id: "ravi", name: "Ravi Nair", short: "Ravi Nair", born: 1951, died: 2015, role: "Grandfather", photo: "ravi", parents: ["knair", "devaki"], spouse: "anitha" },
+  { id: "anitha", name: "Anitha Amma", short: "Anitha Amma", born: 1953, role: "Grandmother", photo: "anitha", spouse: "ravi" },
+  { id: "krishnan", name: "Krishnan Nair", short: "Krishnan", born: 1978, role: "Father", photo: "krishnan", parents: ["sonan", "meenakshi"], spouse: "priya" },
+  { id: "priya", name: "Priya Krishnan", short: "Priya", born: 1980, role: "Mother", photo: "priya", parents: ["ravi", "anitha"], spouse: "krishnan" },
   {
-    id: "adarsh", name: "Adarsh Nair", short: "Adarsh", born: 2009, bornFull: "June 11, 2009", x: 38.6, y: 84, gen: 4, role: "Grandson", photo: "adarsh", large: "adarsh-large",
+    id: "adarsh", name: "Adarsh Nair", short: "Adarsh", born: 2009, bornFull: "June 11, 2009", role: "Grandson", photo: "adarsh", large: "adarsh-large",
     parents: ["krishnan", "priya"], phone: "+91 98765 43210", email: "adarsh@gmail.com", address: "Thalassery, Kerala",
     about: "A tech enthusiast, gamer and lifelong learner. 💜",
   },
-  { id: "ananya", name: "Ananya Nair", short: "Ananya", born: 2011, x: 56, y: 84, gen: 4, role: "Granddaughter", photo: "ananya", parents: ["krishnan", "priya"], address: "Thalassery, Kerala" },
-  { id: "akhil", name: "Akhil Nair", short: "Akhil", born: 2014, x: 71.8, y: 84, gen: 4, role: "Grandson", photo: "akhil", parents: ["krishnan", "priya"], address: "Thalassery, Kerala" },
-];
-
-// Couples (drawn with a joining line) and the children that hang from them.
-const UNIONS = [
-  { a: "raman", b: "lakshmi", kids: ["sonan"] },
-  { a: "knair", b: "devaki", kids: ["ravi"] },
-  { a: "sonan", b: "meenakshi", kids: ["krishnan"] },
-  { a: "ravi", b: "anitha", kids: ["priya"] },
-  { a: "krishnan", b: "priya", kids: ["adarsh", "ananya", "akhil"] },
+  { id: "ananya", name: "Ananya Nair", short: "Ananya", born: 2011, role: "Granddaughter", photo: "ananya", parents: ["krishnan", "priya"], address: "Thalassery, Kerala" },
+  { id: "akhil", name: "Akhil Nair", short: "Akhil", born: 2014, role: "Grandson", photo: "akhil", parents: ["krishnan", "priya"], address: "Thalassery, Kerala" },
 ];
 
 const MEMORIES = [
@@ -45,38 +43,126 @@ const MEMORIES = [
   { title: "Birthday", date: "Jun 11, 2024", img: "mem-birthday", people: ["adarsh"] },
   { title: "Together Always", date: "Jan 1, 2024", img: "mem-together", people: ["krishnan", "priya", "anitha"] },
 ];
+const GEN_NAMES = ["", "Great-Grandparents", "Grandparents", "Parents", "Children", "Grandchildren", "Great-Grandchildren"];
 
-const GEN_NAMES = { 1: "Great-Grandparents", 2: "Grandparents", 3: "Parents", 4: "Children" };
-const ME = "adarsh";
+let FAMILY = [];
+let session = null;
+let selected = CONFIG.adminId;
 
-/* ---------- small helpers ---------- */
+/* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const byId = (id) => FAMILY.find((p) => p.id === id);
-const years = (p) => `(${p.born} – ${p.died ?? ""})`;
-const firstName = (p) => p.short.split(" ")[0];
+const years = (p) => `(${p.born ?? "?"} – ${p.died ?? ""})`;
+const firstName = (p) => (p ? String(p.short || p.name).split(" ")[0] : "");
+const isAdmin = () => session?.type === "admin";
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast("Browser storage is full — try a smaller photo"); return false; } },
   del(k) { try { localStorage.removeItem(k); } catch {} },
 };
+function hash(str, seed = 7) {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+const pinHash = () => store.get("of-pin", null) || CONFIG.adminPinHash;
+
+function initialsAvatar(name) {
+  const ini = String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
+  const hue = [...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},55%,55%)"/><stop offset="1" stop-color="hsl(${(hue + 40) % 360},55%,35%)"/></linearGradient></defs><rect width="120" height="90" fill="url(#g)"/><text x="60" y="58" text-anchor="middle" font-family="Poppins,Arial" font-size="34" font-weight="700" fill="#fff">${esc(ini)}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+const src = (key) => (!key ? null : key.startsWith("data:") || key.includes("/") ? key : `assets/img/${key}.jpg`);
+const photoOf = (p) => src(p?.photo) || initialsAvatar(p?.name);
+const largeOf = (p) => src(p?.large) || photoOf(p);
+
 function toast(msg) {
   const t = $("#toast");
   t.textContent = msg; t.classList.add("show");
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600);
 }
-function parentsOf(p) {
-  if (p.parents) return p.parents.map(byId);
-  return null;
+const spouseOf = (p) => byId(p?.spouse);
+const parentsOf = (p) => (p?.parents || []).map(byId).filter(Boolean);
+function normalize() {
+  FAMILY.forEach((p) => {
+    if (p.parents) { p.parents = p.parents.filter(byId); if (!p.parents.length) delete p.parents; }
+    if (p.spouse && !byId(p.spouse)) delete p.spouse;
+  });
+  FAMILY.forEach((p) => { const s = spouseOf(p); if (s && !s.spouse) s.spouse = p.id; });
 }
-function spouseOf(p) {
-  const u = UNIONS.find((u) => u.a === p.id || u.b === p.id);
-  return u ? byId(u.a === p.id ? u.b : u.a) : null;
-}
+function saveFamily() { normalize(); return store.set("of-family", FAMILY.map(({ x, y, gen, ...rest }) => rest)); }
 
-// Apply any saved profile edits
-const edits = store.get("of-edits", {});
-Object.entries(edits).forEach(([id, e]) => Object.assign(byId(id) || {}, e));
+/* =========================================================
+   AUTO LAYOUT – places every card on the tree
+   ========================================================= */
+let stageMin = { w: 820, h: 560 };
+function layout() {
+  const memo = {};
+  const gen = (p, depth = 0) => {
+    if (memo[p.id]) return memo[p.id];
+    if (depth > 30) return 1;
+    let g = 1;
+    const par = parentsOf(p);
+    if (par.length) g = Math.max(...par.map((q) => gen(q, depth + 1))) + 1;
+    else { const s = spouseOf(p); if (s && parentsOf(s).length) g = gen(s, depth + 1); }
+    return (memo[p.id] = g);
+  };
+  FAMILY.forEach((p) => (p.gen = gen(p)));
+  const G = Math.max(1, ...FAMILY.map((p) => p.gen));
+  const order = (p) => FAMILY.indexOf(p);
+
+  const rows = [];
+  for (let g = 1; g <= G; g++) {
+    const row = FAMILY.filter((p) => p.gen === g);
+    const key = (p, viaSpouse) => {
+      const par = parentsOf(p);
+      if (par.length) return par.reduce((a, q) => a + q.x, 0) / par.length;
+      const s = spouseOf(p);
+      if (!viaSpouse && s && s.gen === g && parentsOf(s).length) return key(s, true) + 0.001;
+      return 1000 + order(p);
+    };
+    const sorted = row.slice().sort((a, b) => key(a) - key(b) || order(a) - order(b));
+    const seq = [], placed = new Set();
+    sorted.forEach((p) => {
+      if (placed.has(p.id)) return;
+      seq.push(p); placed.add(p.id);
+      const s = spouseOf(p);
+      if (s && s.gen === g && !placed.has(s.id)) { seq.push(s); placed.add(s.id); }
+    });
+    // partners close together, other neighbours a bit wider
+    const gaps = seq.slice(1).map((p, i) => (spouseOf(seq[i])?.id === p.id ? 1 : 1.25));
+    rows.push({ seq, gaps, units: gaps.reduce((a, b) => a + b, 0) });
+  }
+  // make the stage big enough that cards never overlap
+  const stage = $("#stage");
+  const cardPx = Math.min(112, Math.max(84, window.innerWidth * 0.084));
+  const step = cardPx + 18;
+  const maxUnits = Math.max(1, ...rows.map((r) => r.units));
+  stageMin = { w: Math.max(820, Math.ceil((maxUnits * step + cardPx) / 0.9)), h: Math.max(560, 190 + 150 * (G - 1)) };
+  stage.style.minWidth = stageMin.w + "px";
+  stage.style.minHeight = stageMin.h + "px";
+  const W = stage.offsetWidth || stageMin.w, H = stage.offsetHeight || stageMin.h;
+  const Smin = (step / W) * 100;
+  rows.forEach(({ seq, gaps, units }) => {
+    const S = units ? Math.max(Smin, Math.min(12.5, 86 / units)) : 0;
+    let x = 54 - (units * S) / 2;
+    seq.forEach((p, i) => { if (i) x += gaps[i - 1] * S; p.x = x; });
+  });
+  const cardH = cardPx * 0.74 + 42;
+  const topPx = Math.max(H * 0.2, cardH / 2 + 34), bottomPx = H - cardH / 2 - 34;
+  FAMILY.forEach((p) => (p.y = G === 1 ? 50 : ((topPx + ((p.gen - 1) * (bottomPx - topPx)) / (G - 1)) / H) * 100));
+}
+function relayout() {
+  if (!FAMILY.length) return;
+  layout();
+  $$("#cards .person").forEach((el) => { const p = byId(el.dataset.id); if (p) { el.style.left = p.x + "%"; el.style.top = p.y + "%"; } });
+  drawLinks();
+}
 
 /* =========================================================
    SCENE – night sky, mountains, houses, the great tree
@@ -86,7 +172,6 @@ function buildScene() {
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const parts = [];
-
   parts.push(`
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -103,22 +188,15 @@ function buildScene() {
     <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7fa0"/><stop offset="1" stop-color="#3d3552"/></linearGradient>
   </defs>
   <rect width="1100" height="620" fill="url(#sky)"/>`);
-
-  // stars
   for (let i = 0; i < 110; i++) {
     const x = rnd() * 1100, y = rnd() * 300, r = rnd() * 1.3 + 0.3;
     parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(0.3 + rnd() * 0.7).toFixed(2)}"><animate attributeName="opacity" values="1;.25;1" dur="${(2 + rnd() * 4).toFixed(1)}s" repeatCount="indefinite" begin="${(rnd() * 3).toFixed(1)}s"/></circle>`);
   }
-  // soft clouds
   parts.push(`<g fill="#b9a2ff" opacity=".10"><ellipse cx="180" cy="250" rx="200" ry="26"/><ellipse cx="930" cy="230" rx="220" ry="30"/><ellipse cx="560" cy="330" rx="300" ry="22"/></g>`);
-  // mountains
   parts.push(`<path d="M0 420 L90 360 L170 395 L260 330 L360 400 L440 370 L520 410 L620 360 L720 400 L820 340 L920 390 L1010 350 L1100 380 L1100 620 L0 620Z" fill="#3a2d63" opacity=".85"/>`);
   parts.push(`<path d="M0 455 L120 410 L230 445 L330 405 L450 450 L560 425 L680 455 L800 415 L920 450 L1030 420 L1100 440 L1100 620 L0 620Z" fill="#2a2148"/>`);
-  // ground & hedges
   parts.push(`<rect y="480" width="1100" height="140" fill="#18233a"/>`);
   parts.push(`<path d="M0 500 Q140 470 280 505 T560 495 T840 505 T1100 495 L1100 620 L0 620Z" fill="#1c3326"/>`);
-
-  // houses
   const house = (x, y, s, lit) => `
     <g transform="translate(${x} ${y}) scale(${s})">
       <path d="M-70 0 L0 -55 L70 0Z" fill="#2b2540"/><rect x="-58" y="0" width="116" height="70" fill="#3a3256"/>
@@ -127,26 +205,17 @@ function buildScene() {
     </g>`;
   parts.push(house(110, 470, 0.75, [[-40, 18], [20, 18]]));
   parts.push(house(1000, 440, 1.15, [[-44, 12], [-12, 12], [24, 12], [-44, 44], [24, 44]]));
-
-  // trees in the distance
   for (let i = 0; i < 16; i++) {
     const x = rnd() * 1100; if (x > 300 && x < 800) continue;
     const h = 30 + rnd() * 40;
     parts.push(`<ellipse cx="${x}" cy="${480 - h / 2}" rx="${h / 3}" ry="${h / 2}" fill="#16301f" opacity=".9"/>`);
   }
-
-  // halo behind tree
   parts.push(`<ellipse cx="550" cy="270" rx="430" ry="300" fill="url(#halo)"/>`);
-
-  // trunk & roots
   parts.push(`
     <path d="M500 600 C510 520 520 440 515 360 C505 320 470 290 420 270 L430 258 C480 272 515 290 530 320 C535 280 530 240 520 200 L540 196 C552 240 556 285 552 320 C570 285 610 262 665 250 L672 262 C620 280 585 310 575 350 C572 440 590 520 605 600Z" fill="url(#bark)"/>
     <path d="M500 600 C470 600 430 606 400 612 L700 612 C670 606 630 600 605 600Z" fill="#3b2516"/>
     <path d="M530 400 C528 450 535 520 540 590 M560 380 C566 450 570 520 575 595" stroke="#2c1a0e" stroke-width="3" fill="none" opacity=".6"/>`);
-
-  // canopy – layered leaf clusters
   const leaves = [];
-  // big dark base clumps, then many small bright leaf tufts on top
   for (let i = 0; i < 1400; i++) {
     const a = rnd() * Math.PI * 2, d = Math.pow(rnd(), 0.6);
     const x = 550 + Math.cos(a) * d * 390 * (0.85 + rnd() * 0.2);
@@ -156,26 +225,21 @@ function buildScene() {
     leaves.push({ x, y, r: base ? 20 + rnd() * 22 : 5 + rnd() * 10, g: base ? "leafD" : ["leafA", "leafB", "leafC"][Math.floor(rnd() * 3)], o: base ? 1 : 0.95 });
   }
   parts.push(`<g>${leaves.map((l) => `<circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="${l.r.toFixed(1)}" fill="url(#${l.g})" opacity="${l.o}"/>`).join("")}</g>`);
-  // sparkle highlights on canopy
   for (let i = 0; i < 60; i++) {
     const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd());
     parts.push(`<circle cx="${(550 + Math.cos(a) * d * 360).toFixed(1)}" cy="${(250 + Math.sin(a) * d * 190).toFixed(1)}" r="${(1 + rnd() * 2).toFixed(1)}" fill="#e9ffb0" opacity=".55"/>`);
   }
-
-  // stone platform
   parts.push(`
     <ellipse cx="550" cy="606" rx="440" ry="30" fill="#2a2440"/>
     <ellipse cx="550" cy="596" rx="430" ry="28" fill="url(#stone)"/>
     <ellipse cx="550" cy="590" rx="400" ry="20" fill="#5d5478"/>
     <ellipse cx="550" cy="588" rx="380" ry="16" fill="#2b3d2a"/>`);
-  // flowers
   const flowerCols = ["#ff7ab6", "#ffd36b", "#c48bff", "#ff8a5c", "#ffffff"];
   for (let i = 0; i < 90; i++) {
     const side = rnd() < 0.5 ? -1 : 1;
     const x = 550 + side * (120 + rnd() * 300), y = 570 + rnd() * 30;
     parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.6 + rnd() * 2).toFixed(1)}" fill="${flowerCols[Math.floor(rnd() * 5)]}" opacity=".85"/>`);
   }
-  // lanterns
   const lantern = (x, y) => `
     <g transform="translate(${x} ${y})">
       <circle r="70" fill="url(#lamp)" opacity=".7"><animate attributeName="opacity" values=".7;.5;.7" dur="3s" repeatCount="indefinite"/></circle>
@@ -183,59 +247,75 @@ function buildScene() {
       <path d="M-14 -16 L14 -16 L10 12 L-10 12Z" fill="#ffd98a"/><path d="M-18 -16 L0 -30 L18 -16Z" fill="#3a2c1c"/><rect x="-12" y="12" width="24" height="5" fill="#3a2c1c"/>
     </g>`;
   parts.push(lantern(265, 540), lantern(835, 540));
-
-  // fireflies
   for (let i = 0; i < 26; i++) {
     const x = 200 + rnd() * 700, y = 150 + rnd() * 400;
     parts.push(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.8" fill="#fff3a6"><animate attributeName="opacity" values="0;1;0" dur="${(2 + rnd() * 3).toFixed(1)}s" begin="${(rnd() * 4).toFixed(1)}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${(rnd() * 20 - 10).toFixed(0)} ${(rnd() * -20).toFixed(0)};0 0" dur="6s" repeatCount="indefinite"/></circle>`);
   }
-
   svg.innerHTML = parts.join("");
 }
 
 /* =========================================================
    TREE CARDS + CONNECTORS
    ========================================================= */
-let selected = ME;
-
 function buildCards() {
-  const wrap = $("#cards");
-  wrap.innerHTML = FAMILY.map((p) => `
-    <button class="person ${p.died ? "deceased" : ""}" data-id="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.name}">
-      <img src="${IMG(p.photo)}" alt="" draggable="false" />
-      <div class="nm${p.short.length > 12 ? " long" : ""}">${p.short}</div>
+  layout();
+  $("#cards").innerHTML = FAMILY.map((p) => `
+    <button class="person ${p.died ? "deceased" : ""} ${p.id === selected ? "selected" : ""}" data-id="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(p.name)}">
+      <img src="${photoOf(p)}" alt="" draggable="false" />
+      <div class="nm${String(p.short).length > 12 ? " long" : ""}">${esc(p.short)}</div>
       <div class="yr">${years(p)}</div>
     </button>`).join("");
-  $$(".person", wrap).forEach((el) => el.addEventListener("click", () => select(el.dataset.id)));
+  $$("#cards .person").forEach((el) => el.addEventListener("click", () => select(el.dataset.id)));
+  requestAnimationFrame(drawLinks);
 }
 
 function drawLinks() {
   const stage = $("#stage"), svg = $("#links");
   const W = stage.offsetWidth, H = stage.offsetHeight;
+  if (!W) return;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const card = $(".person");
   const halfH = card ? card.offsetHeight / 2 : 40;
   const halfW = card ? card.offsetWidth / 2 : 45;
-  const pt = (id) => { const p = byId(id); return { x: (p.x / 100) * W, y: (p.y / 100) * H }; };
+  const pt = (p) => ({ x: (p.x / 100) * W, y: (p.y / 100) * H });
+
+  // group children by their parent pair (or single parent)
+  const groups = new Map();
+  FAMILY.forEach((c) => {
+    const par = parentsOf(c);
+    if (!par.length) return;
+    let a = par[0], b = par[1];
+    if (!b) { const s = spouseOf(a); if (s) b = s; }
+    const key = b ? [a.id, b.id].sort().join("+") : a.id;
+    if (!groups.has(key)) groups.set(key, { a, b, kids: [] });
+    groups.get(key).kids.push(c);
+  });
 
   let d = "";
-  UNIONS.forEach((u) => {
-    const A = pt(u.a), B = pt(u.b);
-    // couple line between the two cards
-    d += `M${A.x + halfW} ${A.y} H${B.x - halfW} `;
-    const mx = (A.x + B.x) / 2;
-    const kids = u.kids.map(pt);
-    const kidTop = Math.min(...kids.map((k) => k.y)) - halfH;
+  const drawn = new Set();
+  FAMILY.forEach((p) => {
+    const s = spouseOf(p);
+    if (!s || drawn.has(s.id) || s.gen !== p.gen) return;
+    drawn.add(p.id);
+    const [L, R] = p.x < s.x ? [pt(p), pt(s)] : [pt(s), pt(p)];
+    d += `M${L.x + halfW} ${L.y} H${R.x - halfW} `;
+  });
+  groups.forEach(({ a, b, kids }) => {
+    const A = pt(a);
+    let mx, startY;
+    if (b && b.gen === a.gen) { mx = (A.x + pt(b).x) / 2; startY = A.y; }
+    else { mx = A.x; startY = A.y + halfH; }
+    const K = kids.map(pt);
+    const kidTop = Math.min(...K.map((k) => k.y)) - halfH;
     const busY = (A.y + halfH + kidTop) / 2 + 4;
-    d += `M${mx} ${A.y} V${busY} `;
-    const xs = kids.map((k) => k.x).concat(mx);
+    d += `M${mx} ${startY} V${busY} `;
+    const xs = K.map((k) => k.x).concat(mx);
     d += `M${Math.min(...xs)} ${busY} H${Math.max(...xs)} `;
-    kids.forEach((k) => { d += `M${k.x} ${busY} V${k.y - halfH} `; });
+    K.forEach((k) => { d += `M${k.x} ${busY} V${k.y - halfH} `; });
   });
   svg.innerHTML = `<path d="${d}" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 
-/* 3D tilt / parallax */
 function setupTilt() {
   const stage = $("#stage");
   const layers = [$("#cards"), $("#links")];
@@ -257,96 +337,101 @@ function setupTilt() {
    PROFILE
    ========================================================= */
 function select(id, scroll) {
-  const p = byId(id); if (!p) return;
-  selected = id;
-  $$(".person").forEach((el) => el.classList.toggle("selected", el.dataset.id === id));
-
-  $("#pPhoto").src = IMG(p.large || p.photo);
+  const p = byId(id) || byId(CONFIG.adminId) || FAMILY[0];
+  if (!p) return;
+  selected = p.id;
+  $$(".person").forEach((el) => el.classList.toggle("selected", el.dataset.id === p.id));
+  $("#pPhoto").src = largeOf(p);
   $("#pPhoto").alt = p.name;
   $("#pName").textContent = p.name;
-  $("#pRole").textContent = p.role;
-  $("#pBorn").textContent = p.bornFull || (p.died ? `${p.born} – ${p.died}` : `${p.born}`);
+  $("#pRole").textContent = p.role || "Family";
+  $("#pBorn").textContent = p.bornFull || (p.died ? `${p.born} – ${p.died}` : `${p.born ?? "—"}`);
   $("#pPhone").textContent = p.phone || "—";
   $("#pEmail").textContent = p.email || "—";
   $("#pAddress").textContent = p.address || "Kerala";
-  const par = parentsOf(p);
-  const sp = spouseOf(p);
-  $("#pParents").textContent = par ? par.map(firstName).join(" & ") : (sp ? `Spouse: ${sp.short}` : "—");
+  const par = parentsOf(p), sp = spouseOf(p);
+  $("#pParentsLabel").textContent = par.length ? "Parents" : "Spouse";
+  $("#pParents").textContent = par.length ? par.map(firstName).join(" & ") : sp ? sp.name : "—";
   $("#pAboutTitle").textContent = `About ${firstName(p)}`;
   $("#pAbout").textContent = p.about || (p.died
     ? `${p.name} (${p.born}–${p.died}). Forever in our hearts. 🕯️`
-    : `${p.role} in the Nair family${sp ? `, married to ${sp.short}` : ""}. 💜`);
+    : `${p.role || "Member"} of the family${sp ? `, married to ${sp.name}` : ""}. 💜`);
   $$(".copy").forEach((b) => (b.style.visibility = $("#" + b.dataset.copy).textContent === "—" ? "hidden" : "visible"));
-
   if (scroll && window.innerWidth < 1280) $("#profile").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /* =========================================================
-   HOME PANELS & OTHER VIEWS
+   PANELS & OTHER VIEWS
    ========================================================= */
+function timelineEvents() {
+  const ev = [];
+  FAMILY.forEach((p) => {
+    if (p.born) ev.push([+p.born, `${p.name} was born${p.id === CONFIG.adminId ? " ❤️" : ""}`]);
+    if (p.died) ev.push([+p.died, `${p.name} passed away`]);
+  });
+  return ev;
+}
+
 function buildPanels() {
   $("#memRow").innerHTML = MEMORIES.map((m, i) => `
-    <div class="mem" data-i="${i}"><img src="${IMG(m.img)}" alt="${m.title}" /><b>${m.title}</b><span>${m.date}</span></div>`).join("");
+    <div class="mem" data-i="${i}"><img src="${src(m.img)}" alt="${esc(m.title)}" /><b>${esc(m.title)}</b><span>${m.date}</span></div>`).join("");
   $$("#memRow .mem").forEach((el) => el.addEventListener("click", () => openLightbox(MEMORIES[el.dataset.i])));
 
-  const highlights = [[2009, "Adarsh was born ❤️"], [2011, "Ananya was born"], [2015, "Ravi Nair passed away"], [2018, "Meenakshi Amma passed away"]];
-  $("#tlShort").innerHTML = highlights.map(([y, t]) => `<li><b>${y}</b>${t}</li>`).join("");
+  const ev = timelineEvents().sort((a, b) => b[0] - a[0]).slice(0, 4).reverse();
+  $("#tlShort").innerHTML = ev.map(([y, t]) => `<li><b>${y}</b>${esc(t)}</li>`).join("");
 
   $("#memCount").textContent = FAMILY.length;
-  const show = ["krishnan", "priya", "adarsh", "ananya", "akhil"].map(byId);
+  const show = FAMILY.slice().sort((a, b) => b.gen - a.gen || a.x - b.x).slice(0, 5).sort((a, b) => a.gen - b.gen || a.x - b.x);
   $("#membersRow").innerHTML = show.map((p) => `
-    <button class="member" data-id="${p.id}"><img src="${IMG(p.photo)}" alt="" />${firstName(p)}</button>`).join("") +
-    `<button class="member" data-goto="tree"><div class="more">+${FAMILY.length - show.length}</div>More</button>`;
+    <button class="member" data-id="${p.id}"><img src="${photoOf(p)}" alt="" />${esc(firstName(p))}</button>`).join("") +
+    (FAMILY.length > show.length ? `<button class="member" data-goto="tree"><div class="more">+${FAMILY.length - show.length}</div>More</button>` : "");
   $$("#membersRow .member[data-id]").forEach((el) => el.addEventListener("click", () => select(el.dataset.id, true)));
 
-  // Members page
-  $("#genList").innerHTML = [1, 2, 3, 4].map((g) => `
-    <div class="gen"><h3>${GEN_NAMES[g]}</h3><div class="gen-row">
-      ${FAMILY.filter((p) => p.gen === g).map((p) => `
-        <div class="mcard" data-id="${p.id}"><img src="${IMG(p.photo)}" alt="" />
-        <div><b>${p.name}</b><small>${p.role} · ${p.born}${p.died ? "–" + p.died : ""}</small></div></div>`).join("")}
+  const G = Math.max(1, ...FAMILY.map((p) => p.gen));
+  $("#genList").innerHTML = Array.from({ length: G }, (_, i) => i + 1).map((g) => `
+    <div class="gen"><h3>${GEN_NAMES[g] || "Generation " + g}</h3><div class="gen-row">
+      ${FAMILY.filter((p) => p.gen === g).sort((a, b) => a.x - b.x).map((p) => `
+        <div class="mcard" data-id="${p.id}"><img src="${photoOf(p)}" alt="" />
+        <div><b>${esc(p.name)}</b><small>${esc(p.role || "Member")} · ${p.born ?? "?"}${p.died ? "–" + p.died : ""}</small></div>
+        <button class="mini admin-only" data-edit="${p.id}" title="Edit">✎</button></div>`).join("")}
     </div></div>`).join("");
-  $$("#genList .mcard").forEach((el) => el.addEventListener("click", () => { go("home"); select(el.dataset.id, true); }));
+  $$("#genList .mcard").forEach((el) => el.addEventListener("click", (e) => {
+    if (e.target.closest("[data-edit]")) { openMemberForm(el.dataset.id); return; }
+    go("home"); select(el.dataset.id, true);
+  }));
 
-  // Gallery
   $("#faceGrid").innerHTML = FAMILY.map((p) => `
-    <figure data-id="${p.id}"><img src="${IMG(p.large || p.photo)}" alt="${p.name}" /><figcaption>${p.name}<span>${p.role}</span></figcaption></figure>`).join("");
+    <figure data-id="${p.id}"><img src="${largeOf(p)}" alt="${esc(p.name)}" /><figcaption>${esc(p.name)}<span>${esc(p.role || "")}</span></figcaption></figure>`).join("");
   $$("#faceGrid figure").forEach((el) => el.addEventListener("click", () => { go("home"); select(el.dataset.id, true); }));
 
-  // Full timeline
-  const events = [];
-  FAMILY.forEach((p) => {
-    events.push([p.born, `${p.name} was born`]);
-    if (p.died) events.push([p.died, `${p.name} passed away 🕯️`]);
-  });
-  MEMORIES.forEach((m) => events.push([+m.date.slice(-4), `${m.title} 📸`]));
-  events.sort((a, b) => b[0] - a[0]);
-  $("#tlFull").innerHTML = events.map(([y, t]) => `<li><b>${y}</b>${t}</li>`).join("");
+  $("#tlFull").innerHTML = timelineEvents().sort((a, b) => b[0] - a[0]).map(([y, t]) => `<li><b>${y}</b>${esc(t)}</li>`).join("");
 
-  // Calendar (anniversaries by year only, except Adarsh)
-  const items = [{ d: 11, m: "Jun", t: "Adarsh's birthday", s: `Turns ${new Date().getFullYear() - 2009 + (new Date() > new Date(new Date().getFullYear(), 5, 11) ? 1 : 0)}` },
-    { d: 26, m: "Aug", t: "Onam with the family", s: "Tharavad, Thalassery" },
-    { d: 25, m: "Dec", t: "Family trip", s: "Yearly beach trip" },
-    { d: 1, m: "Jan", t: "New Year get-together", s: "Together Always" }];
-  FAMILY.filter((p) => p.died).forEach((p) => items.push({ d: "🕯️", m: p.died, t: `Remembering ${p.short}`, s: `${p.born} – ${p.died}` }));
-  $("#calGrid").innerHTML = items.map((i) => `<div class="cal-item"><div class="cal-date"><b>${i.d}</b><small>${i.m}</small></div><p>${i.t}<br><small>${i.s}</small></p></div>`).join("");
+  const items = [];
+  FAMILY.filter((p) => p.bornFull && !p.died).forEach((p) => {
+    const d = new Date(p.bornFull);
+    if (!isNaN(d)) items.push({ d: d.getDate(), m: d.toLocaleString("en", { month: "short" }), t: `${firstName(p)}'s birthday`, s: `Born ${p.bornFull}` });
+  });
+  items.push({ d: 26, m: "Aug", t: "Onam with the family", s: "Tharavad, Thalassery" }, { d: 25, m: "Dec", t: "Family trip", s: "Yearly beach trip" }, { d: 1, m: "Jan", t: "New Year get-together", s: "Together Always" });
+  FAMILY.filter((p) => p.died).forEach((p) => items.push({ d: "🕯️", m: p.died, t: `Remembering ${p.name}`, s: `${p.born} – ${p.died}` }));
+  $("#calGrid").innerHTML = items.map((i) => `<div class="cal-item"><div class="cal-date"><b>${i.d}</b><small>${i.m}</small></div><p>${esc(i.t)}<br><small>${esc(i.s)}</small></p></div>`).join("");
 }
 
 function renderMemories(personId) {
   const list = personId ? MEMORIES.filter((m) => m.people.includes(personId)) : MEMORIES;
+  const who = byId(personId);
   $("#memFilterNote").innerHTML = personId
-    ? `Memories with <b>${byId(personId).short}</b> · <a href="#" id="clearMem" style="color:#a487ff">show all</a>`
+    ? `Memories with <b>${esc(who?.short)}</b> · <a href="#" id="clearMem" style="color:#a487ff">show all</a>`
     : "Moments we never want to forget.";
   $("#memGrid").innerHTML = list.length ? list.map((m) => `
-    <figure data-i="${MEMORIES.indexOf(m)}"><img src="${IMG(m.img)}" alt="${m.title}" /><figcaption>${m.title}<span>${m.date}</span></figcaption></figure>`).join("")
-    : `<p class="muted">No memories with ${byId(personId).short} yet.</p>`;
+    <figure data-i="${MEMORIES.indexOf(m)}"><img src="${src(m.img)}" alt="${esc(m.title)}" /><figcaption>${esc(m.title)}<span>${m.date}</span></figcaption></figure>`).join("")
+    : `<p class="muted">No memories with ${esc(who?.short)} yet.</p>`;
   $$("#memGrid figure").forEach((el) => el.addEventListener("click", () => openLightbox(MEMORIES[el.dataset.i])));
   const c = $("#clearMem"); if (c) c.onclick = (e) => { e.preventDefault(); renderMemories(); };
 }
-
 function openLightbox(m) {
-  $("#lbImg").src = IMG(m.img);
-  $("#lbCap").innerHTML = `<b>${m.title}</b> · ${m.date}<br><small class="muted">With ${m.people.map((id) => firstName(byId(id))).join(", ")}</small>`;
+  $("#lbImg").src = src(m.img);
+  const names = m.people.map(byId).filter(Boolean).map(firstName).join(", ");
+  $("#lbCap").innerHTML = `<b>${esc(m.title)}</b> · ${m.date}${names ? `<br><small class="muted">With ${esc(names)}</small>` : ""}`;
   $("#lightbox").showModal();
 }
 
@@ -358,7 +443,7 @@ function go(view) {
   $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
   $$("#nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === view));
   if (view === "memories" && !go._keepFilter) renderMemories();
-  if (view === "messages") { $("#msgBadge").classList.add("hide"); }
+  if (view === "messages") $("#msgBadge").classList.add("hide");
   $("#sidebar").classList.remove("open");
   if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
   if (view === "home") requestAnimationFrame(drawLinks);
@@ -371,17 +456,15 @@ function go(view) {
 function setupSearch() {
   const input = $("#search"), list = $("#searchResults");
   let idx = 0, results = [];
+  const match = (p, q) => (p.name + " " + p.short + " " + (p.role || "")).toLowerCase().includes(q);
   const render = () => {
     const q = input.value.trim().toLowerCase();
-    $$(".person").forEach((el) => {
-      const p = byId(el.dataset.id);
-      el.classList.toggle("dim", !!q && !(p.name + " " + p.role).toLowerCase().includes(q));
-    });
+    $$(".person").forEach((el) => el.classList.toggle("dim", !!q && !match(byId(el.dataset.id), q)));
     if (!q) { list.classList.remove("show"); return; }
-    results = FAMILY.filter((p) => (p.name + " " + p.role).toLowerCase().includes(q));
+    results = FAMILY.filter((p) => match(p, q));
     idx = 0;
     list.innerHTML = results.length
-      ? results.map((p, i) => `<li data-id="${p.id}" class="${i === 0 ? "sel" : ""}"><img src="${IMG(p.photo)}" alt="" /><div>${p.name}<br><small>${p.role} · ${p.born}</small></div></li>`).join("")
+      ? results.map((p, i) => `<li data-id="${p.id}" class="${i === 0 ? "sel" : ""}"><img src="${photoOf(p)}" alt="" /><div>${esc(p.name)}<br><small>${esc(p.role || "")} · ${p.born ?? ""}</small></div></li>`).join("")
       : `<li><small>No family member found</small></li>`;
     list.classList.add("show");
     $$("li[data-id]", list).forEach((li) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(li.dataset.id); }));
@@ -389,8 +472,7 @@ function setupSearch() {
   const pick = (id) => {
     go("home"); select(id, true);
     const el = $(`.person[data-id="${id}"]`);
-    el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit");
-    el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (el) { el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); }
     input.value = ""; render(); input.blur();
   };
   input.addEventListener("input", render);
@@ -405,60 +487,230 @@ function setupSearch() {
   });
   input.addEventListener("blur", () => setTimeout(() => list.classList.remove("show"), 120));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") { e.preventDefault(); input.focus(); }
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
   });
 }
 
 /* =========================================================
-   EDIT PROFILE
+   SIGN IN / SIGN OUT
    ========================================================= */
-function setupEdit() {
-  const modal = $("#editModal"), form = $("#editForm");
-  const open = () => {
-    const p = byId(selected);
-    form.full.value = p.name; form.phone.value = p.phone || ""; form.email.value = p.email || "";
-    form.address.value = p.address || ""; form.about.value = p.about || "";
-    modal.showModal();
+function applySession() {
+  document.body.classList.toggle("is-admin", isAdmin());
+  const me = session?.id ? byId(session.id) : null;
+  $("#roleLabel").textContent = isAdmin() ? "Family Admin" : "Signed in as";
+  $("#roleIcon").textContent = isAdmin() ? "👑" : "🙂";
+  $("#adminName").textContent = me ? firstName(me) : session?.name || "";
+  $("#meImg").src = me ? photoOf(me) : initialsAvatar(session?.name || "?");
+}
+
+function setupLogin() {
+  const overlay = $("#login");
+  const tabs = $$("#loginTabs button");
+  const showTab = (t) => {
+    tabs.forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+    $("#memberLogin").hidden = t !== "member";
+    $("#adminLogin").hidden = t !== "admin";
+    $("#loginErr").textContent = "";
   };
-  $("#editBtn").onclick = open; $("#penBtn").onclick = open;
-  modal.addEventListener("close", () => {
-    if (modal.returnValue !== "save") return;
-    const p = byId(selected);
-    const e = { name: form.full.value.trim() || p.name, phone: form.phone.value.trim(), email: form.email.value.trim(), address: form.address.value.trim(), about: form.about.value.trim() };
-    if (p.short.split(" ").length > 1 || p.short === p.name) e.short = e.name; // keep short labels like "Adarsh"
-    Object.assign(p, e);
-    const all = store.get("of-edits", {}); all[p.id] = e; store.set("of-edits", all);
-    buildCards(); buildPanels(); select(p.id); drawLinks();
-    toast("Profile saved ✓");
+  tabs.forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+  const fillNames = () => ($("#memberNames").innerHTML = FAMILY.filter((p) => !p.died && p.id !== CONFIG.adminId).map((p) => `<option value="${esc(p.name)}"></option>`).join(""));
+  fillNames();
+
+  const finishLogin = (msg) => {
+    overlay.classList.remove("show");
+    $("#memberLogin").reset(); $("#adminLogin").reset();
+    applySession(); buildPanels(); renderVisitors(); renderChat();
+    select(session.id && byId(session.id) ? session.id : CONFIG.adminId);
+    toast(msg);
+  };
+  $("#memberLogin").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const name = f.mname.value.trim();
+    if (!name) return;
+    const match = FAMILY.find((p) => [p.name, p.short].some((n) => n.toLowerCase() === name.toLowerCase()));
+    if (match && match.id === CONFIG.adminId) { showTab("admin"); $("#loginErr").textContent = "That's the admin account — please enter the PIN."; return; }
+    session = { type: "member", id: match?.id || null, name: match?.name || name, relation: f.mrel.value.trim(), phone: f.mphone.value.trim(), email: f.memail.value.trim(), at: Date.now() };
+    store.set("of-session", session);
+    const visitors = store.get("of-visitors", []);
+    visitors.unshift({ ...session }); store.set("of-visitors", visitors.slice(0, 50));
+    finishLogin(`Welcome, ${session.name.split(" ")[0]}! 💜`);
   });
+  $("#adminLogin").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (hash("family:" + e.target.pin.value.trim()) !== pinHash()) { $("#loginErr").textContent = "Wrong PIN. Try again."; e.target.pin.select(); return; }
+    session = { type: "admin", id: CONFIG.adminId, name: byId(CONFIG.adminId)?.name || "Admin", at: Date.now() };
+    store.set("of-session", session);
+    finishLogin("Signed in as admin 👑");
+  });
+  $("#logoutBtn").onclick = () => {
+    session = null; store.del("of-session");
+    applySession(); fillNames(); showTab("member");
+    $("#memberModal").open && $("#memberModal").close();
+    overlay.classList.add("show");
+  };
+  session = store.get("of-session", null);
+  if (session && session.type === "member" && session.id && !byId(session.id)) session.id = null;
+  if (!session) overlay.classList.add("show");
+  applySession();
+}
+
+/* =========================================================
+   ADD / EDIT MEMBER (admin only)
+   ========================================================= */
+let editingId = null;
+let pendingPhoto;
+
+function resizeImage(file) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 360, r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      res(c.toDataURL("image/jpeg", 0.82));
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = rej;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+function openMemberForm(id) {
+  if (!isAdmin()) return;
+  editingId = id || null;
+  pendingPhoto = undefined;
+  const p = id ? byId(id) : {};
+  const f = $("#memberForm");
+  f.reset();
+  $("#mfTitle").textContent = id ? `Edit ${p.name}` : "Add Family Member";
+  $("#mfSave").textContent = id ? "Save" : "Add to tree";
+  $("#mfDelete").hidden = !id || id === CONFIG.adminId;
+
+  const others = FAMILY.filter((q) => q.id !== id);
+  const couples = [], seen = new Set();
+  others.forEach((q) => {
+    const s = spouseOf(q);
+    if (s && s.id !== id && !seen.has(s.id)) { couples.push([q, s]); seen.add(q.id); }
+  });
+  $("#mfParents").innerHTML = `<option value="">— none (top of a branch) —</option>` +
+    `<optgroup label="Couples">${couples.map(([a, b]) => `<option value="${a.id},${b.id}">${esc(a.name)} &amp; ${esc(b.name)}</option>`).join("")}</optgroup>` +
+    `<optgroup label="One parent">${others.map((q) => `<option value="${q.id}">${esc(q.name)}</option>`).join("")}</optgroup>`;
+  $("#mfSpouse").innerHTML = `<option value="">— none —</option>` +
+    others.filter((q) => !q.spouse || q.spouse === id).map((q) => `<option value="${q.id}">${esc(q.name)}</option>`).join("");
+
+  f.name.value = p.name || "";
+  f.short.value = p.short && p.short !== p.name ? p.short : "";
+  f.role.value = p.role || "";
+  f.born.value = p.born || "";
+  f.bornFull.value = p.bornFull || "";
+  f.died.value = p.died || "";
+  f.phone.value = p.phone || ""; f.email.value = p.email || "";
+  f.address.value = p.address || ""; f.about.value = p.about || "";
+  if (p.parents) {
+    const v = p.parents.join(","), rev = p.parents.slice().reverse().join(",");
+    const opt = [...$("#mfParents").options].find((o) => o.value === v || o.value === rev);
+    $("#mfParents").value = opt ? opt.value : p.parents[0];
+  }
+  $("#mfSpouse").value = p.spouse || "";
+  $("#mfPreview").src = id ? photoOf(p) : initialsAvatar("?");
+  $("#memberModal").showModal();
+}
+
+function setupMemberForm() {
+  const f = $("#memberForm"), modal = $("#memberModal");
+  f.photo.addEventListener("change", async () => {
+    const file = f.photo.files[0]; if (!file) return;
+    try { pendingPhoto = await resizeImage(file); $("#mfPreview").src = pendingPhoto; }
+    catch { toast("Couldn't read that image"); }
+  });
+  f.name.addEventListener("input", () => { if (!editingId && pendingPhoto === undefined) $("#mfPreview").src = initialsAvatar(f.name.value || "?"); });
+  $("#mfCancel").onclick = () => modal.close();
+  $("#mfDelete").onclick = () => {
+    const p = byId(editingId);
+    if (!p || !confirm(`Remove ${p.name} from the family tree?`)) return;
+    FAMILY = FAMILY.filter((q) => q.id !== p.id);
+    saveFamily(); modal.close(); refreshAll(CONFIG.adminId);
+    toast(`${p.name} removed`);
+  };
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!isAdmin()) return;
+    const name = f.name.value.trim(); if (!name) return;
+    let p = editingId ? byId(editingId) : null;
+    const isNew = !p;
+    if (!p) {
+      let id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "member";
+      while (byId(id)) id += "-2";
+      p = { id }; FAMILY.push(p);
+    }
+    const num = (v) => (String(v).trim() === "" ? undefined : parseInt(v, 10));
+    Object.assign(p, {
+      name, short: f.short.value.trim() || name, role: f.role.value.trim() || "Family Member",
+      born: num(f.born.value), died: num(f.died.value), bornFull: f.bornFull.value.trim() || undefined,
+      phone: f.phone.value.trim(), email: f.email.value.trim(), address: f.address.value.trim(), about: f.about.value.trim(),
+    });
+    if (pendingPhoto) { p.photo = pendingPhoto; delete p.large; }
+    const pv = $("#mfParents").value;
+    if (pv) p.parents = pv.split(","); else delete p.parents;
+    const old = spouseOf(p);
+    const sv = $("#mfSpouse").value;
+    if (old && old.id !== sv) delete old.spouse;
+    if (sv) { p.spouse = sv; byId(sv).spouse = p.id; } else delete p.spouse;
+    const isAncestor = (anc, q, d = 0) => !!q && d < 40 && parentsOf(q).some((r) => r.id === anc || isAncestor(anc, r, d + 1));
+    if (p.parents && p.parents.some((pid) => pid === p.id || isAncestor(p.id, byId(pid)))) { delete p.parents; toast("Those parents would create a loop — parents removed"); }
+    Object.keys(p).forEach((k) => (p[k] === undefined || p[k] === "") && delete p[k]);
+    if (!saveFamily()) return;
+    modal.close();
+    refreshAll(p.id);
+    toast(isNew ? `${p.name} added to the tree 🌱` : "Saved ✓");
+  });
+  $("#editBtn").onclick = () => openMemberForm(selected);
+  $("#penBtn").onclick = () => openMemberForm(selected);
+  $$("[data-add-member]").forEach((b) => (b.onclick = (e) => { e.preventDefault(); openMemberForm(null); }));
+}
+
+function refreshAll(sel) {
+  normalize();
+  buildCards(); buildPanels(); applySession();
+  select(sel || selected);
+  renderVisitors();
 }
 
 /* =========================================================
    CHAT
    ========================================================= */
-function setupChat() {
-  const seedMsgs = [
-    { from: "priya", t: "Don't forget, Onam lunch at the tharavad this year! 🌼", time: "9:12 AM" },
-    { from: "krishnan", t: "I'll bring the banana leaves 😄", time: "9:20 AM" },
-    { from: "anitha", t: "Adarsh, please send me the trip photos.", time: "10:02 AM" },
-  ];
+const seedMsgs = [
+  { from: "priya", t: "Don't forget, Onam lunch at the tharavad this year! 🌼", time: "9:12 AM" },
+  { from: "krishnan", t: "I'll bring the banana leaves 😄", time: "9:20 AM" },
+  { from: "anitha", t: "Adarsh, please send me the trip photos.", time: "10:02 AM" },
+];
+const myChatKey = () => (session?.id ? session.id : "guest:" + (session?.name || "Guest"));
+function renderChat() {
   const msgs = store.get("of-chat", seedMsgs);
   const log = $("#chatLog");
-  const render = () => {
-    log.innerHTML = msgs.map((m) => `<div class="msg ${m.from === ME ? "mine" : ""}"><img src="${IMG(byId(m.from).photo)}" alt="" /><p><small>${byId(m.from).short} · ${m.time}</small>${m.t.replace(/</g, "&lt;")}</p></div>`).join("");
-    log.scrollTop = log.scrollHeight;
-  };
-  render();
+  log.innerHTML = msgs.map((m) => {
+    const p = byId(m.from);
+    const nm = p ? p.short : String(m.from).replace(/^guest:/, "");
+    const pic = p ? photoOf(p) : initialsAvatar(nm);
+    return `<div class="msg ${m.from === myChatKey() ? "mine" : ""}"><img src="${pic}" alt="" /><p><small>${esc(nm)} · ${esc(m.time)}</small>${esc(m.t)}</p></div>`;
+  }).join("");
+  log.scrollTop = log.scrollHeight;
+}
+function setupChat() {
+  renderChat();
   $("#chatForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const v = $("#chatInput").value.trim(); if (!v) return;
-    msgs.push({ from: ME, t: v, time: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) });
-    store.set("of-chat", msgs); $("#chatInput").value = ""; render();
+    const v = $("#chatInput").value.trim(); if (!v || !session) return;
+    const msgs = store.get("of-chat", seedMsgs);
+    msgs.push({ from: myChatKey(), t: v, time: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) });
+    store.set("of-chat", msgs.slice(-200)); $("#chatInput").value = ""; renderChat();
   });
 }
 
 /* =========================================================
-   SETTINGS + MISC
+   SETTINGS
    ========================================================= */
 const settings = store.get("of-settings", { three: true, tilt: true, years: true });
 function setMode(mode) {
@@ -467,6 +719,12 @@ function setMode(mode) {
   stage.classList.toggle("mode-2d", mode === "2d");
   $$("#viewToggle button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
   $("#cards").style.transform = ""; $("#links").style.transform = "";
+}
+function renderVisitors() {
+  const v = store.get("of-visitors", []);
+  $("#visitorList").innerHTML = v.length
+    ? v.map((s) => `<li><b>${esc(s.name)}</b>${s.relation ? " · " + esc(s.relation) : ""}${s.phone ? " · " + esc(s.phone) : ""}${s.email ? " · " + esc(s.email) : ""}<br><small>${new Date(s.at).toLocaleString()}</small></li>`).join("")
+    : `<li class="muted">No member sign-ins on this device yet.</li>`;
 }
 function setupSettings() {
   $("#set3d").checked = settings.three;
@@ -477,20 +735,75 @@ function setupSettings() {
   $("#set3d").onchange = (e) => { settings.three = e.target.checked; save(); setMode(settings.three ? "3d" : "2d"); };
   $("#setTilt").onchange = (e) => { settings.tilt = e.target.checked; save(); };
   $("#setYears").onchange = (e) => { settings.years = e.target.checked; save(); document.body.classList.toggle("hide-years", !settings.years); drawLinks(); };
-  $("#resetBtn").onclick = () => { store.del("of-edits"); store.del("of-chat"); toast("Saved edits cleared — reloading…"); setTimeout(() => location.reload(), 800); };
+
+  $("#pinForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!isAdmin()) return;
+    const f = e.target;
+    if (hash("family:" + f.oldPin.value.trim()) !== pinHash()) return toast("Current PIN is wrong");
+    const np = f.newPin.value.trim();
+    if (np.length < 4) return toast("New PIN needs at least 4 characters");
+    store.set("of-pin", hash("family:" + np)); f.reset();
+    toast("PIN changed — export family.json to use it on every device");
+  });
+  $("#exportBtn").onclick = () => {
+    const data = { version: 1, exported: new Date().toISOString(), adminPinHash: pinHash(), family: FAMILY.map(({ x, y, gen, ...rest }) => rest) };
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    a.download = "family.json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast("family.json downloaded");
+  };
+  $("#importInput").onchange = async (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!Array.isArray(data.family)) throw new Error();
+      FAMILY = data.family; if (data.adminPinHash) store.set("of-pin", data.adminPinHash);
+      saveFamily(); refreshAll(CONFIG.adminId); toast("Family imported ✓");
+    } catch { toast("That file isn't a valid family.json"); }
+    e.target.value = "";
+  };
+  $("#discardBtn").onclick = () => {
+    if (!confirm("Discard members you added or edited on this device?")) return;
+    store.del("of-family"); toast("Local changes discarded — reloading…"); setTimeout(() => location.reload(), 700);
+  };
+  $("#clearVisitors").onclick = () => { store.del("of-visitors"); renderVisitors(); };
 }
 
-function init() {
+/* =========================================================
+   START
+   ========================================================= */
+async function loadFamily() {
+  let fromFile = null;
+  try {
+    const r = await fetch("family.json", { cache: "no-store" });
+    if (r.ok) {
+      const data = await r.json();
+      if (data.adminPinHash) CONFIG.adminPinHash = data.adminPinHash;
+      if (Array.isArray(data.family) && data.family.length) fromFile = data.family;
+    }
+  } catch {}
+  const local = store.get("of-family", null);
+  if (Array.isArray(local) && local.length) return local;
+  return fromFile || JSON.parse(JSON.stringify(BASE_FAMILY));
+}
+
+async function init() {
+  FAMILY = await loadFamily();
+  normalize();
   buildScene();
   buildCards();
+  setupLogin();
   buildPanels();
   renderMemories();
-  select(ME);
+  select(session?.id && byId(session.id) ? session.id : CONFIG.adminId);
   setupTilt();
   setupSearch();
-  setupEdit();
+  setupMemberForm();
   setupChat();
   setupSettings();
+  renderVisitors();
   setMode(settings.three ? "3d" : "2d");
 
   $$("#viewToggle button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
@@ -506,15 +819,16 @@ function init() {
   }));
   $("#bellBtn").onclick = (e) => { e.stopPropagation(); $("#notif").classList.toggle("show"); $("#bellBtn").classList.add("read"); };
   document.addEventListener("click", (e) => { if (!e.target.closest("#notif")) $("#notif").classList.remove("show"); });
-  $("#meBtn").onclick = () => { go("home"); select(ME, true); };
+  $("#meBtn").onclick = () => {
+    if (session?.id && byId(session.id)) { go("home"); select(session.id, true); }
+    else if (session) toast(`Signed in as ${session.name}${session.relation ? " (" + session.relation + ")" : ""}`);
+  };
   $("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
-  $("#logoutBtn").onclick = () => toast("You've been logged out (demo) 👋");
-  $("#adminName").textContent = firstName(byId(ME));
 
-  new ResizeObserver(drawLinks).observe($("#stage"));
+  let lastW = 0;
+  new ResizeObserver(() => { const w = $("#stage").offsetWidth; if (Math.abs(w - lastW) > 2) { lastW = w; relayout(); } else drawLinks(); }).observe($("#stage"));
   window.addEventListener("load", drawLinks);
   go((location.hash || "#home").slice(1));
-  // on narrow screens, start the scrollable tree centred
   const sc = $(".stage-scroll");
   requestAnimationFrame(() => (sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2));
 }

@@ -46,9 +46,10 @@
       </nav>
 
       <div class="admin-card">
-        <div class="crown">👑</div>
-        <div>Family Admin</div>
+        <div class="crown" id="roleIcon">👑</div>
+        <div id="roleLabel">Family Admin</div>
         <strong id="adminName">Adarsh</strong>
+        <button class="btn primary admin-only add-btn" data-add-member>＋ Add Member</button>
       </div>
       <button class="logout" id="logoutBtn"><span>⇥</span> Log Out</button>
     </aside>
@@ -70,7 +71,7 @@
             <p>📸 4 new photos added to “Onam Celebration”</p>
             <p>💬 Priya sent you a message</p>
           </div>
-          <button class="me" id="meBtn"><img src="assets/img/adarsh.jpg" alt="Adarsh" /><span>⌄</span></button>
+          <button class="me" id="meBtn"><img id="meImg" src="assets/img/adarsh.jpg" alt="Me" /><span>⌄</span></button>
         </div>
       </header>
 
@@ -99,7 +100,7 @@
 
           <!-- profile -->
           <aside class="profile" id="profile">
-            <button class="icon-btn edit-pen" id="penBtn" aria-label="Edit">✎</button>
+            <button class="icon-btn edit-pen admin-only" id="penBtn" aria-label="Edit">✎</button>
             <div class="p-head">
               <img id="pPhoto" src="assets/img/adarsh-large.jpg" alt="" />
               <div>
@@ -112,13 +113,13 @@
               <div><dt><i>📞</i>Phone Number</dt><dd><span id="pPhone">+91 98765 43210</span><button class="copy" data-copy="pPhone" title="Copy">⧉</button></dd></div>
               <div><dt><i>✉</i>Email</dt><dd><span id="pEmail">adarsh@gmail.com</span><button class="copy" data-copy="pEmail" title="Copy">⧉</button></dd></div>
               <div><dt><i>📍</i>Address</dt><dd id="pAddress">Thalassery, Kerala</dd></div>
-              <div><dt><i>⚇</i>Parents</dt><dd id="pParents">Krishnan &amp; Priya</dd></div>
+              <div><dt><i>⚇</i><span id="pParentsLabel">Parents</span></dt><dd id="pParents">Krishnan &amp; Priya</dd></div>
             </dl>
             <h4 id="pAboutTitle">About Adarsh</h4>
             <p class="p-about" id="pAbout">A tech enthusiast, gamer and lifelong learner. 💜</p>
             <div class="p-actions">
               <button class="btn primary" id="viewMemBtn">▣ View Memories</button>
-              <button class="btn ghost" id="editBtn">✎ Edit Profile</button>
+              <button class="btn ghost admin-only" id="editBtn">✎ Edit Profile</button>
             </div>
           </aside>
         </div>
@@ -133,7 +134,7 @@
             <ul class="tl" id="tlShort"></ul>
           </article>
           <article class="panel">
-            <header><h3><span class="ph-ico">⚇</span><span>Family Members (<span id="memCount">0</span>)</span></h3><a href="#tree" data-goto="tree">See All →</a></header>
+            <header><h3><span class="ph-ico">⚇</span><span>Family Members (<span id="memCount">0</span>)</span></h3><span class="hdr-links"><a href="#" class="admin-only" data-add-member>＋ Add</a><a href="#tree" data-goto="tree">See All →</a></span></header>
             <div class="members" id="membersRow"></div>
           </article>
         </div>
@@ -141,7 +142,7 @@
 
       <!-- ---------- OTHER VIEWS ---------- -->
       <section class="view" id="view-tree">
-        <div class="page-head"><h2>Family Members</h2><p>Everyone in the Nair family, by generation.</p></div>
+        <div class="page-head row"><div><h2>Family Members</h2><p>Everyone in the Nair family, by generation.</p></div><button class="btn primary admin-only" data-add-member>＋ Add Member</button></div>
         <div id="genList"></div>
       </section>
 
@@ -179,7 +180,23 @@
           <label class="switch-row"><span>Default tree view in 3D</span><input type="checkbox" id="set3d" checked /></label>
           <label class="switch-row"><span>Gently animate the tree</span><input type="checkbox" id="setTilt" checked /></label>
           <label class="switch-row"><span>Show years under names</span><input type="checkbox" id="setYears" checked /></label>
-          <button class="btn ghost" id="resetBtn">Reset saved profile edits</button>
+        </div>
+        <div class="card-box settings admin-only" style="margin-top:16px">
+          <h3>👑 Admin</h3>
+          <p class="muted small">Members you add or edit are saved in <b>this browser</b>. To show them to everyone, export <code>family.json</code> and upload it to the root of your GitHub repo (Add file → Upload files).</p>
+          <div class="btn-row">
+            <button class="btn primary" id="exportBtn">⬇ Export family.json</button>
+            <label class="btn ghost file-btn">⬆ Import family.json<input type="file" id="importInput" accept=".json,application/json" hidden /></label>
+            <button class="btn ghost" id="discardBtn">Discard local changes</button>
+          </div>
+          <form id="pinForm" class="pin-form">
+            <h4>Change admin PIN</h4>
+            <input name="oldPin" type="password" inputmode="numeric" placeholder="Current PIN" required />
+            <input name="newPin" type="password" inputmode="numeric" placeholder="New PIN (4+ characters)" required />
+            <button class="btn ghost">Change PIN</button>
+          </form>
+          <h4>Member sign-ins on this device <button type="button" class="linkish" id="clearVisitors">clear</button></h4>
+          <ul class="visitors" id="visitorList"></ul>
         </div>
       </section>
 
@@ -193,21 +210,60 @@
     </main>
   </div>
 
-  <!-- Edit modal -->
-  <dialog class="modal" id="editModal">
-    <form method="dialog" id="editForm">
-      <h3>Edit Profile</h3>
-      <label>Full name<input name="full" required /></label>
-      <label>Phone<input name="phone" /></label>
-      <label>Email<input name="email" type="email" /></label>
-      <label>Address<input name="address" /></label>
-      <label>About<textarea name="about" rows="3"></textarea></label>
+  <!-- Add / edit member (admin) -->
+  <dialog class="modal wide" id="memberModal">
+    <form id="memberForm" novalidate>
+      <h3 id="mfTitle">Add Family Member</h3>
+      <div class="mf-photo">
+        <img id="mfPreview" alt="" />
+        <label class="btn ghost file-btn">📷 Choose photo<input type="file" name="photo" accept="image/*" hidden /></label>
+      </div>
+      <div class="grid2">
+        <label>Full name *<input name="name" required placeholder="e.g. Meera Nair" /></label>
+        <label>Name on tree card<input name="short" placeholder="e.g. Meera (optional)" /></label>
+        <label>Relation<input name="role" placeholder="e.g. Cousin, Aunt, Grandson" /></label>
+        <label>Born (year)<input name="born" type="number" min="1800" max="2100" placeholder="1990" /></label>
+        <label>Birthday (optional)<input name="bornFull" placeholder="e.g. March 3, 1990" /></label>
+        <label>Passed away (year)<input name="died" type="number" min="1800" max="2100" placeholder="leave empty if living" /></label>
+        <label class="span2">Child of<select id="mfParents"></select></label>
+        <label class="span2">Married to<select id="mfSpouse"></select></label>
+        <label>Phone<input name="phone" /></label>
+        <label>Email<input name="email" type="email" /></label>
+        <label class="span2">Address<input name="address" /></label>
+        <label class="span2">About<textarea name="about" rows="2"></textarea></label>
+      </div>
       <div class="p-actions">
-        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
-        <button class="btn primary" value="save">Save</button>
+        <button type="button" class="btn danger" id="mfDelete">🗑 Remove</button>
+        <button type="button" class="btn ghost" id="mfCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="mfSave">Save</button>
       </div>
     </form>
   </dialog>
+
+  <!-- Sign in -->
+  <div class="login" id="login">
+    <div class="login-card">
+      <div class="login-brand">🌳<h2>Family</h2><p>Forever Together 💜</p></div>
+      <div class="toggle login-tabs" id="loginTabs">
+        <button class="on" data-tab="member" type="button">Family member</button>
+        <button data-tab="admin" type="button">👑 Admin</button>
+      </div>
+      <form id="memberLogin">
+        <label>Your name *<input name="mname" list="memberNames" required placeholder="Start typing your name" autocomplete="name" /></label>
+        <datalist id="memberNames"></datalist>
+        <label>How are you related?<input name="mrel" placeholder="e.g. Cousin, Aunt, Friend" /></label>
+        <label>Phone<input name="mphone" type="tel" autocomplete="tel" /></label>
+        <label>Email<input name="memail" type="email" autocomplete="email" /></label>
+        <button class="btn primary">Enter</button>
+        <p class="muted small">Members can view the tree, memories and chat. Only the admin can edit.</p>
+      </form>
+      <form id="adminLogin" hidden>
+        <label>Admin PIN<input name="pin" type="password" inputmode="numeric" required autocomplete="current-password" /></label>
+        <button class="btn primary">Sign in as admin</button>
+      </form>
+      <p class="login-err" id="loginErr"></p>
+    </div>
+  </div>
 
   <!-- Lightbox -->
   <dialog class="lightbox" id="lightbox"><img id="lbImg" alt="" /><p id="lbCap"></p><form method="dialog"><button class="btn ghost">Close</button></form></dialog>
