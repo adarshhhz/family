@@ -777,6 +777,44 @@ function setupSettings() {
 }
 
 /* =========================================================
+   ZOOM – zoom the tree out to see everyone, or in for detail
+   ========================================================= */
+const ZOOM = { min: 0.15, max: 1.6, step: 0.1, z: 1 };
+function setZoom(z) {
+  const sc = $(".stage-scroll"), stage = $("#stage");
+  z = Math.round(Math.min(ZOOM.max, Math.max(ZOOM.min, z)) * 100) / 100;
+  // keep the middle of the view in the middle while zooming
+  const cx = (sc.scrollLeft + sc.clientWidth / 2) / Math.max(1, sc.scrollWidth);
+  ZOOM.z = z;
+  stage.style.setProperty("--zoom", z);
+  $("#zoomPct").textContent = Math.round(z * 100) + "%";
+  $("#zoomOut").disabled = z <= ZOOM.min;
+  $("#zoomIn").disabled = z >= ZOOM.max;
+  sc.scrollLeft = cx * sc.scrollWidth - sc.clientWidth / 2;
+}
+function fitZoom() {
+  const sc = $(".stage-scroll"), stage = $("#stage");
+  const cs = getComputedStyle(sc);
+  const availW = sc.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const availH = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const z = Math.min(1, availW / stage.offsetWidth, availH / stage.offsetHeight);
+  setZoom(Math.floor(z * 100) / 100);
+}
+function setupZoom() {
+  $("#zoomOut").onclick = () => setZoom(ZOOM.z - ZOOM.step);
+  $("#zoomIn").onclick = () => setZoom(ZOOM.z + ZOOM.step);
+  $("#zoomPct").onclick = () => setZoom(1);
+  $("#zoomFit").onclick = fitZoom;
+  // Ctrl / ⌘ + mouse wheel (or trackpad pinch) zooms the tree
+  $(".stage-scroll").addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    setZoom(ZOOM.z * (e.deltaY > 0 ? 0.9 : 1.1));
+  }, { passive: false });
+  setZoom(1);
+}
+
+/* =========================================================
    START
    ========================================================= */
 async function loadFamily() {
@@ -809,6 +847,7 @@ async function init() {
   renderMemories();
   select(session?.id && byId(session.id) ? session.id : CONFIG.rootId);
   setupTilt();
+  setupZoom();
   setupSearch();
   setupMemberForm();
   setupChat();

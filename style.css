@@ -149,7 +149,22 @@ img { display: block; }
 .toggle button { border: 0; background: none; padding: 8px 14px; border-radius: 20px; font-size: 13.5px; font-weight: 500; }
 .toggle button.on { background: linear-gradient(135deg, #8a6bff, #6a48f5); box-shadow: 0 4px 16px -4px var(--glow); }
 
-.stage-scroll { overflow-x: auto; overflow-y: hidden; height: 100%; scrollbar-width: thin; }
+.stage-scroll { display: flex; overflow-x: auto; overflow-y: hidden; height: 100%; scrollbar-width: thin; }
+.stage-scroll > .stage { flex: none; margin: auto; zoom: var(--zoom, 1); }
+
+/* zoom controls */
+.zoom {
+  position: absolute; right: 18px; bottom: 18px; z-index: 6;
+  display: flex; gap: 2px; padding: 4px; border-radius: 22px;
+  background: rgba(20, 14, 46, .85); border: 1px solid var(--line); backdrop-filter: blur(6px);
+}
+.zoom button {
+  min-width: 34px; height: 32px; border: 0; border-radius: 16px; background: none;
+  font-size: 17px; font-weight: 600; line-height: 1; cursor: pointer;
+}
+.zoom #zoomPct { min-width: 54px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.zoom button:hover:not(:disabled) { background: rgba(138, 107, 255, .3); }
+.zoom button:disabled { opacity: .35; cursor: default; }
 .stage {
   position: relative; width: 100%; min-width: 820px; aspect-ratio: 1100 / 620;
   min-height: 560px; perspective: 1200px;
@@ -347,7 +362,8 @@ dialog::backdrop { background: rgba(8, 5, 20, .7); backdrop-filter: blur(4px); }
   .panels { grid-template-columns: minmax(0, 1fr); }
   .toggle { top: 84px; left: 26px; right: auto; }
   .stage { min-height: 600px; }
-  .stage-scroll { padding-top: 124px; }
+  .stage-scroll { padding-top: 176px; }
+  .zoom { top: 132px; left: 26px; right: auto; bottom: auto; }
   .stage-wrap { min-height: 0; }
   .panels .panel:first-child { grid-column: auto; }
   .hero-title h2 { font-size: 24px; }
