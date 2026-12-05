@@ -146,9 +146,11 @@ function layout() {
   stage.style.minHeight = stageMin.h + "px";
   const W = stage.offsetWidth || stageMin.w, H = stage.offsetHeight || stageMin.h;
   const Smin = (step / W) * 100;
+  // keep the outermost cards fully inside the stage, with a small margin
+  const span = 100 - (2 * (cardPx / 2 + 18) / W) * 100;
   rows.forEach(({ seq, gaps, units }) => {
-    const S = units ? Math.max(Smin, Math.min(12.5, 86 / units)) : 0;
-    let x = 54 - (units * S) / 2;
+    const S = units ? Math.max(Smin, Math.min(12.5, span / units)) : 0;
+    let x = 50 - (units * S) / 2;
     seq.forEach((p, i) => { if (i) x += gaps[i - 1] * S; p.x = x; });
   });
   const cardH = cardPx * 0.74 + 42;
@@ -311,7 +313,7 @@ function drawLinks() {
     d += `M${Math.min(...xs)} ${busY} H${Math.max(...xs)} `;
     K.forEach((k) => { d += `M${k.x} ${busY} V${k.y - halfH} `; });
   });
-  svg.innerHTML = `<path d="${d}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svg.innerHTML = `<path d="${d}" pathLength="1" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 
 function setupTilt() {
@@ -339,6 +341,7 @@ function select(id, scroll) {
   if (!p) return;
   selected = p.id;
   $$(".person").forEach((el) => el.classList.toggle("selected", el.dataset.id === p.id));
+  showFullInfo(p);
   $("#pPhoto").src = largeOf(p);
   $("#pPhoto").alt = p.name;
   $("#pName").textContent = p.name;
@@ -806,6 +809,78 @@ function setupZoom() {
 }
 
 /* =========================================================
+   INTRO ANIMATION – people appear generation by generation,
+   then the golden lines grow from parents to children
+   ========================================================= */
+let introTimer;
+function playIntro() {
+  const stage = $("#stage");
+  const order = FAMILY.slice().sort((a, b) => a.gen - b.gen || a.x - b.x);
+  const seen = {};
+  order.forEach((p) => {
+    const n = (seen[p.gen] = (seen[p.gen] || 0) + 1) - 1;
+    const el = $(`#cards .person[data-id="${CSS.escape(p.id)}"]`);
+    if (el) el.style.setProperty("--d", ((p.gen - 1) * 0.35 + n * 0.05).toFixed(2) + "s");
+  });
+  stage.classList.remove("intro");
+  void stage.offsetWidth; // restart the animation
+  stage.classList.add("intro");
+  const maxGen = Math.max(1, ...FAMILY.map((p) => p.gen || 1));
+  clearTimeout(introTimer);
+  introTimer = setTimeout(() => stage.classList.remove("intro"), 2200 + maxGen * 350);
+}
+
+/* =========================================================
+   BIG TREE – the tree fills the whole screen
+   ========================================================= */
+let zoomBeforeFull = 1;
+const isFull = () => document.body.classList.contains("tree-full");
+function fitIfWide() {
+  const sc = $(".stage-scroll"), stage = $("#stage");
+  if (stage.offsetWidth > sc.clientWidth || stage.offsetHeight > sc.clientHeight) fitZoom(); else setZoom(1);
+}
+function openFull() {
+  if (isFull()) return;
+  zoomBeforeFull = ZOOM.z;
+  history.pushState({ treeFull: true }, "");
+  document.body.classList.add("tree-full");
+  $("#treeFull").textContent = "✕";
+  $("#treeFull").title = "Close big tree"; $("#treeFull").setAttribute("aria-label", "Close big tree");
+  setZoom(1);
+  requestAnimationFrame(() => { relayout(); fitIfWide(); playIntro(); });
+}
+function exitFull() {
+  if (!isFull()) return;
+  $("#fullInfo").hidden = true;
+  document.body.classList.add("tree-closing");
+  setTimeout(() => {
+    document.body.classList.remove("tree-full", "tree-closing");
+    $("#treeFull").textContent = "⛶";
+    $("#treeFull").title = "Open big tree"; $("#treeFull").setAttribute("aria-label", "Open big tree");
+    requestAnimationFrame(() => { relayout(); setZoom(zoomBeforeFull); });
+  }, 260);
+}
+function closeFull() { history.state?.treeFull ? history.back() : exitFull(); }
+function showFullInfo(p) {
+  if (!isFull() || !p) return;
+  $("#fiPhoto").src = photoOf(p);
+  $("#fiName").textContent = p.name;
+  $("#fiMeta").textContent = [p.role, years(p)].filter(Boolean).join(" · ");
+  const box = $("#fullInfo");
+  box.hidden = false; box.style.animation = "none"; void box.offsetWidth; box.style.animation = "";
+}
+function setupFull() {
+  $("#treeFull").onclick = () => (isFull() ? closeFull() : openFull());
+  $("#fiOpen").onclick = () => { const id = selected; closeFull(); setTimeout(() => select(id, true), 320); };
+  window.addEventListener("popstate", () => { if (isFull()) exitFull(); });
+  // tap empty space in the big tree to hide the person card
+  $("#stage").addEventListener("click", (e) => { if (isFull() && !e.target.closest(".person")) $("#fullInfo").hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isFull()) closeFull(); });
+  // double-click empty sky to open the big tree
+  $("#stage").addEventListener("dblclick", (e) => { if (!e.target.closest(".person") && !isFull()) openFull(); });
+}
+
+/* =========================================================
    START
    ========================================================= */
 async function loadFamily() {
@@ -839,6 +914,8 @@ async function init() {
   select(session?.id && byId(session.id) ? session.id : CONFIG.rootId);
   setupTilt();
   setupZoom();
+  setupFull();
+  playIntro();
   setupSearch();
   setupMemberForm();
   setupChat();
