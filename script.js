@@ -1,5 +1,5 @@
 /* =========================================================
-   OurFamily – Forever Together
+   Family – Forever Together
    All data lives here; edit FAMILY to change the tree.
    ========================================================= */
 

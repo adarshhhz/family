@@ -1,4 +1,4 @@
-# OurFamily – Forever Together 🌳
+# Family – Forever Together 🌳
 
 A family tree website for the Nair family: an illustrated 3D tree view, a clean 2D view, and a profile card for each person.
 
