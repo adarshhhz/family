@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OurFamily – Forever Together</title>
+  <meta name="description" content="Our Family Tree — one family, generations of love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg class="brand-tree" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd27a" /><stop offset="1" stop-color="#e09a3a" />
+            </linearGradient>
+          </defs>
+          <path d="M30 60c1-8 1-15-1-21l-7-7m9 9 1-14m1 14 8-9m-9 10 11 3" stroke="url(#gold)" stroke-width="3.2" fill="none" stroke-linecap="round" />
+          <g fill="url(#gold)">
+            <circle cx="32" cy="14" r="7" /><circle cx="20" cy="20" r="6.5" /><circle cx="44" cy="20" r="6.5" />
+            <circle cx="13" cy="31" r="5.5" /><circle cx="51" cy="31" r="5.5" /><circle cx="25" cy="29" r="5.5" />
+            <circle cx="39" cy="29" r="5.5" /><circle cx="32" cy="24" r="4.5" />
+          </g>
+        </svg>
+        <h1>OurFamily</h1>
+        <p>Forever Together <span class="heart">♡</span></p>
+      </div>
+
+      <nav class="nav" id="nav">
+        <a href="#home" data-view="home" class="active"><span class="ico">⌂</span>Home</a>
+        <a href="#tree" data-view="tree"><span class="ico">⚇</span>Family Tree</a>
+        <a href="#memories" data-view="memories"><span class="ico">▣</span>Memories</a>
+        <a href="#gallery" data-view="gallery"><span class="ico">▦</span>Gallery</a>
+        <a href="#timeline" data-view="timeline"><span class="ico">◷</span>Timeline</a>
+        <a href="#messages" data-view="messages"><span class="ico">✉</span>Messages <b class="badge" id="msgBadge">3</b></a>
+        <a href="#calendar" data-view="calendar"><span class="ico">▤</span>Calendar</a>
+        <a href="#settings" data-view="settings"><span class="ico">⚙</span>Settings</a>
+        <a href="#about" data-view="about"><span class="ico">ⓘ</span>About Us</a>
+      </nav>
+
+      <div class="admin-card">
+        <div class="crown">👑</div>
+        <div>Family Admin</div>
+        <strong id="adminName">Adarsh</strong>
+      </div>
+      <button class="logout" id="logoutBtn"><span>⇥</span> Log Out</button>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search family members..." autocomplete="off" />
+          <ul class="search-results" id="searchResults"></ul>
+        </label>
+        <div class="top-actions">
+          <button class="bell" id="bellBtn" aria-label="Notifications">🔔<i class="dot"></i></button>
+          <div class="notif" id="notif">
+            <h4>Notifications</h4>
+            <p>🎂 Adarsh's birthday is on June 11</p>
+            <p>📸 4 new photos added to “Onam Celebration”</p>
+            <p>💬 Priya sent you a message</p>
+          </div>
+          <button class="me" id="meBtn"><img src="assets/img/adarsh.jpg" alt="Adarsh" /><span>⌄</span></button>
+        </div>
+      </header>
+
+      <!-- ---------- HOME / TREE VIEW ---------- -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="stage-wrap">
+            <div class="hero-title">
+              <h2>Our Family Tree</h2>
+              <p>One family. Generations of love. <span class="heart">💜</span></p>
+            </div>
+            <div class="toggle" id="viewToggle">
+              <button class="on" data-mode="3d">⬚ 3D View</button>
+              <button data-mode="2d">⟁ 2D View</button>
+            </div>
+            <div class="stage-scroll">
+              <div class="stage mode-3d" id="stage">
+                <div class="scene" id="scene">
+                  <svg class="scene-svg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid slice" id="sceneSvg"></svg>
+                </div>
+                <svg class="links" id="links"></svg>
+                <div class="cards" id="cards"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- profile -->
+          <aside class="profile" id="profile">
+            <button class="icon-btn edit-pen" id="penBtn" aria-label="Edit">✎</button>
+            <div class="p-head">
+              <img id="pPhoto" src="assets/img/adarsh-large.jpg" alt="" />
+              <div>
+                <h3 id="pName">Adarsh Nair</h3>
+                <span class="pill" id="pRole">Grandson</span>
+              </div>
+            </div>
+            <dl class="p-info">
+              <div><dt><i>📅</i>Born On</dt><dd id="pBorn">June 11, 2009</dd></div>
+              <div><dt><i>📞</i>Phone Number</dt><dd><span id="pPhone">+91 98765 43210</span><button class="copy" data-copy="pPhone" title="Copy">⧉</button></dd></div>
+              <div><dt><i>✉</i>Email</dt><dd><span id="pEmail">adarsh@gmail.com</span><button class="copy" data-copy="pEmail" title="Copy">⧉</button></dd></div>
+              <div><dt><i>📍</i>Address</dt><dd id="pAddress">Thalassery, Kerala</dd></div>
+              <div><dt><i>⚇</i>Parents</dt><dd id="pParents">Krishnan &amp; Priya</dd></div>
+            </dl>
+            <h4 id="pAboutTitle">About Adarsh</h4>
+            <p class="p-about" id="pAbout">A tech enthusiast, gamer and lifelong learner. 💜</p>
+            <div class="p-actions">
+              <button class="btn primary" id="viewMemBtn">▣ View Memories</button>
+              <button class="btn ghost" id="editBtn">✎ Edit Profile</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="panels">
+          <article class="panel">
+            <header><h3><span class="ph-ico">▣</span>Recent Memories</h3><a href="#memories" data-goto="memories">See All →</a></header>
+            <div class="mem-row" id="memRow"></div>
+          </article>
+          <article class="panel">
+            <header><h3><span class="ph-ico">◷</span>Family Timeline</h3><a href="#timeline" data-goto="timeline">See All →</a></header>
+            <ul class="tl" id="tlShort"></ul>
+          </article>
+          <article class="panel">
+            <header><h3><span class="ph-ico">⚇</span><span>Family Members (<span id="memCount">0</span>)</span></h3><a href="#tree" data-goto="tree">See All →</a></header>
+            <div class="members" id="membersRow"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------- OTHER VIEWS ---------- -->
+      <section class="view" id="view-tree">
+        <div class="page-head"><h2>Family Members</h2><p>Everyone in the Nair family, by generation.</p></div>
+        <div id="genList"></div>
+      </section>
+
+      <section class="view" id="view-memories">
+        <div class="page-head"><h2>Memories</h2><p id="memFilterNote">Moments we never want to forget.</p></div>
+        <div class="gallery" id="memGrid"></div>
+      </section>
+
+      <section class="view" id="view-gallery">
+        <div class="page-head"><h2>Gallery</h2><p>Every face in the family.</p></div>
+        <div class="gallery faces" id="faceGrid"></div>
+      </section>
+
+      <section class="view" id="view-timeline">
+        <div class="page-head"><h2>Family Timeline</h2><p>A century of the Nair family.</p></div>
+        <ul class="tl big" id="tlFull"></ul>
+      </section>
+
+      <section class="view" id="view-messages">
+        <div class="page-head"><h2>Messages</h2><p>Family chat.</p></div>
+        <div class="chat card-box">
+          <div class="chat-log" id="chatLog"></div>
+          <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Write a message to the family…" /><button class="btn primary">Send</button></form>
+        </div>
+      </section>
+
+      <section class="view" id="view-calendar">
+        <div class="page-head"><h2>Calendar</h2><p>Birthdays &amp; remembrance days.</p></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-head"><h2>Settings</h2><p>Personalise OurFamily.</p></div>
+        <div class="card-box settings">
+          <label class="switch-row"><span>Default tree view in 3D</span><input type="checkbox" id="set3d" checked /></label>
+          <label class="switch-row"><span>Gently animate the tree</span><input type="checkbox" id="setTilt" checked /></label>
+          <label class="switch-row"><span>Show years under names</span><input type="checkbox" id="setYears" checked /></label>
+          <button class="btn ghost" id="resetBtn">Reset saved profile edits</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-about">
+        <div class="page-head"><h2>About Us</h2><p>Why OurFamily exists.</p></div>
+        <div class="card-box about">
+          <p>OurFamily keeps the story of the Nair family in one place — from Raman Nair and Lakshmi Amma, born in the 1920s, to the youngest, Akhil. Click anyone on the tree to see their profile, browse memories together, and remember the ones we've lost.</p>
+          <p class="muted">Made with love in Kerala. 💜</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit modal -->
+  <dialog class="modal" id="editModal">
+    <form method="dialog" id="editForm">
+      <h3>Edit Profile</h3>
+      <label>Full name<input name="full" required /></label>
+      <label>Phone<input name="phone" /></label>
+      <label>Email<input name="email" type="email" /></label>
+      <label>Address<input name="address" /></label>
+      <label>About<textarea name="about" rows="3"></textarea></label>
+      <div class="p-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox"><img id="lbImg" alt="" /><p id="lbCap"></p><form method="dialog"><button class="btn ghost">Close</button></form></dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
