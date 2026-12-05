@@ -411,6 +411,8 @@ body:not(.is-admin) .admin-only { display: none !important; }
 .login form[hidden] { display: none; }
 .login label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
 .login .btn { margin-top: 6px; }
+.admin-title { margin: 0 0 4px; text-align: center; font-size: 18px; }
+.login .center { text-align: center; margin-top: 6px; }
 .login-err { color: #ff9db0; font-size: 13px; min-height: 1em; margin: 10px 0 0; text-align: center; }
 @media (max-width: 560px) {
   .grid2 { grid-template-columns: 1fr; }

@@ -244,10 +244,6 @@
   <div class="login" id="login">
     <div class="login-card">
       <div class="login-brand">🌳<h2>Family</h2><p>Forever Together 💜</p></div>
-      <div class="toggle login-tabs" id="loginTabs">
-        <button class="on" data-tab="member" type="button">Family member</button>
-        <button data-tab="admin" type="button">👑 Admin</button>
-      </div>
       <form id="memberLogin">
         <label>Your name *<input name="mname" list="memberNames" required placeholder="Start typing your name" autocomplete="name" /></label>
         <datalist id="memberNames"></datalist>
@@ -258,8 +254,10 @@
         <p class="muted small">Members can view the tree, memories and chat. Only the admin can edit.</p>
       </form>
       <form id="adminLogin" hidden>
+        <h3 class="admin-title">👑 Admin sign in</h3>
         <label>Admin PIN<input name="pin" type="password" inputmode="numeric" required autocomplete="current-password" /></label>
         <button class="btn primary">Sign in as admin</button>
+        <a class="muted small center" href="./" id="toMember">← Not the admin? Sign in as a family member</a>
       </form>
       <p class="login-err" id="loginErr"></p>
     </div>

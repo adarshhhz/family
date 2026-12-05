@@ -3,7 +3,7 @@
 A family tree website for the Nair family: an illustrated 3D tree view, a clean 2D view, and a profile card for each person.
 
 **Sign in**
-- **Admin (Adarsh):** tap the 👑 Admin tab and enter the PIN (default **2580**, so change it in Settings). Only the admin sees Edit, ✎ and **＋ Add Member**.
+- **Admin (Adarsh):** sign in from the private admin link and enter the PIN (default **2580**, so change it in Settings). Only the admin sees Edit, ✎ and **＋ Add Member**.
 - **Everyone else:** enters their name and details (relation, phone, email) and can view the tree, memories and chat.
 
 **Adding members & sharing changes**

@@ -503,16 +503,20 @@ function applySession() {
   $("#meImg").src = me ? photoOf(me) : initialsAvatar(session?.name || "?");
 }
 
+// The admin sign-in is hidden; it only appears at  /admin  (or ?admin)
+const ADMIN_URL = /[?&]admin\b/.test(location.search) || /\/admin\/?$/.test(location.pathname);
+function cleanAdminUrl() {
+  if (!ADMIN_URL) return;
+  history.replaceState(null, "", location.pathname.replace(/admin\/?$/, "") + location.hash);
+}
+
 function setupLogin() {
   const overlay = $("#login");
-  const tabs = $$("#loginTabs button");
   const showTab = (t) => {
-    tabs.forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
     $("#memberLogin").hidden = t !== "member";
     $("#adminLogin").hidden = t !== "admin";
     $("#loginErr").textContent = "";
   };
-  tabs.forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   const fillNames = () => ($("#memberNames").innerHTML = FAMILY.filter((p) => !p.died && p.id !== CONFIG.adminId).map((p) => `<option value="${esc(p.name)}"></option>`).join(""));
   fillNames();
 
@@ -529,7 +533,6 @@ function setupLogin() {
     const name = f.mname.value.trim();
     if (!name) return;
     const match = FAMILY.find((p) => [p.name, p.short].some((n) => n.toLowerCase() === name.toLowerCase()));
-    if (match && match.id === CONFIG.adminId) { showTab("admin"); $("#loginErr").textContent = "That's the admin account — please enter the PIN."; return; }
     session = { type: "member", id: match?.id || null, name: match?.name || name, relation: f.mrel.value.trim(), phone: f.mphone.value.trim(), email: f.memail.value.trim(), at: Date.now() };
     store.set("of-session", session);
     const visitors = store.get("of-visitors", []);
@@ -541,6 +544,7 @@ function setupLogin() {
     if (hash("family:" + e.target.pin.value.trim()) !== pinHash()) { $("#loginErr").textContent = "Wrong PIN. Try again."; e.target.pin.select(); return; }
     session = { type: "admin", id: CONFIG.adminId, name: byId(CONFIG.adminId)?.name || "Admin", at: Date.now() };
     store.set("of-session", session);
+    cleanAdminUrl();
     finishLogin("Signed in as admin 👑");
   });
   $("#logoutBtn").onclick = () => {
@@ -551,7 +555,14 @@ function setupLogin() {
   };
   session = store.get("of-session", null);
   if (session && session.type === "member" && session.id && !byId(session.id)) session.id = null;
-  if (!session) overlay.classList.add("show");
+  if (ADMIN_URL) {
+    if (isAdmin()) cleanAdminUrl();
+    else { showTab("admin"); overlay.classList.add("show"); setTimeout(() => $("#adminLogin [name=pin]").focus(), 50); }
+  } else {
+    showTab("member");
+    if (!session) overlay.classList.add("show");
+  }
+  $("#toMember").onclick = (e) => { e.preventDefault(); cleanAdminUrl(); showTab("member"); if (session) overlay.classList.remove("show"); };
   applySession();
 }
 
